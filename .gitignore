@@ -17,6 +17,9 @@
 /blob-report
 /playwright/.cache
 
+# superpowers SDD scratch workspace
+/.superpowers/
+
 # next.js
 /.next/
 /out/
