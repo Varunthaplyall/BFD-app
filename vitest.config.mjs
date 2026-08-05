@@ -1,8 +1,16 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   plugins: [react()],
+  // Match the jsconfig.json "@/*" path alias so component/page tests can
+  // import lib modules the same way the app does.
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL(".", import.meta.url)),
+    },
+  },
   // Vite 8's oxc transform derives the parser language from the file
   // extension, so JSX inside a `.js` file is rejected by default. Components
   // and their tests are plain-JS `.js` files containing JSX, so force the
