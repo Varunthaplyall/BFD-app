@@ -43,6 +43,7 @@ yarn-error.log*
 
 # local model-routing / harness config (machine-specific, may hold tokens)
 /settings.json
+/.claude/
 
 # vercel
 .vercel

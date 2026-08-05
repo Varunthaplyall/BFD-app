@@ -3,12 +3,23 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  // Vite 8's oxc transform derives the parser language from the file
+  // extension, so JSX inside a `.js` file is rejected by default. Components
+  // and their tests are plain-JS `.js` files containing JSX, so force the
+  // oxc parser to treat them as JSX. Test-only config; the project is
+  // JavaScript throughout (no TypeScript to mis-parse).
+  oxc: { lang: "jsx" },
   test: {
     environment: "jsdom",
     globals: true,
     setupFiles: ["./vitest.setup.js"],
     // Unit tests only. e2e/ is driven by Playwright, not Vitest.
-    include: ["lib/**/*.test.js", "models/**/*.test.js"],
+    include: [
+      "lib/**/*.test.js",
+      "models/**/*.test.js",
+      "components/**/*.test.js",
+      "app/**/*.test.js",
+    ],
     coverage: {
       provider: "v8",
       all: true,
