@@ -4,7 +4,6 @@ import userEvent from "@testing-library/user-event";
 import AccountDetails from "./AccountDetails.js";
 
 vi.mock("next-auth/react", () => ({ signOut: vi.fn() }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 
 import { signOut } from "next-auth/react";
 
@@ -18,11 +17,11 @@ describe("AccountDetails", () => {
     expect(screen.getByRole("link", { name: /orders/i })).toHaveAttribute("href", "/account/orders");
   });
 
-  it("signs out and routes to /login", async () => {
+  it("signs out with a full-page redirect to /login", async () => {
     signOut.mockResolvedValue(undefined);
     const user = userEvent.setup();
     render(<AccountDetails user={{ name: "Asha", email: "asha@example.com" }} />);
     await user.click(screen.getByRole("button", { name: /sign out/i }));
-    expect(signOut).toHaveBeenCalledWith({ redirect: false });
+    expect(signOut).toHaveBeenCalledWith({ callbackUrl: "/login" });
   });
 });
