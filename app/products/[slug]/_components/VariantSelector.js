@@ -49,7 +49,7 @@ export default function VariantSelector({ product }) {
         </div>
       </div>
       {label && <p className="text-sm text-zinc-600 dark:text-zinc-400">{label}</p>}
-      <AddToCartButton disabled />
+      <AddToCartButton product={product} size={size} color={color} />
     </div>
   );
 }

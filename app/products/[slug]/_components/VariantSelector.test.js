@@ -1,7 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import VariantSelector from "./VariantSelector.js";
+
+const { addItemMock } = vi.hoisted(() => ({ addItemMock: vi.fn() }));
+vi.mock("@/components/CartProvider.js", () => ({ useCart: () => ({ addItem: addItemMock }) }));
 
 const product = {
   name: "Tee",
@@ -16,9 +19,17 @@ const product = {
 };
 
 describe("VariantSelector", () => {
-  it("keeps Add to Cart disabled (cart is a later phase)", () => {
+  it("keeps Add to Cart disabled until a variant is selected", () => {
     render(<VariantSelector product={product} />);
-    expect(screen.getByRole("button", { name: /cart/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /add to cart/i })).toBeDisabled();
+  });
+
+  it("enables Add to Cart once an in-stock variant is selected", async () => {
+    const user = userEvent.setup();
+    render(<VariantSelector product={product} />);
+    await user.click(screen.getByRole("button", { name: "M" }));
+    await user.click(screen.getByRole("button", { name: "black" }));
+    expect(screen.getByRole("button", { name: /add to cart/i })).toBeEnabled();
   });
 
   it("shows the selected variant stock label", async () => {

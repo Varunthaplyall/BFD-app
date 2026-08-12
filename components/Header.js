@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_NAME } from "../lib/site.js";
+import CartLink from "./CartLink.js";
 
 export default function Header({ session = null }) {
   const user = session?.user ?? null;
@@ -14,6 +15,7 @@ export default function Header({ session = null }) {
           <Link href="/products" className="text-sm font-medium hover:underline">
             Shop
           </Link>
+          <CartLink />
           {user ? (
             <Link href="/account" className="text-sm font-medium hover:underline">
               Account

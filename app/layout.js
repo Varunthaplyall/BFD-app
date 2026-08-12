@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header.js";
 import Footer from "@/components/Footer.js";
+import { CartProvider } from "@/components/CartProvider.js";
 import { auth } from "@/auth.js";
 
 const geistSans = Geist({
@@ -27,9 +28,11 @@ export default async function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header session={session} />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header session={session} />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
