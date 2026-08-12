@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:e2e:install": "playwright install chromium"
+    "test:e2e:install": "playwright install chromium",
+    "seed": "node --env-file=.env.local scripts/seed.js",
+    "pretest:e2e": "npm run seed"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
