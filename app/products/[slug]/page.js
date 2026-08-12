@@ -8,16 +8,17 @@ import VariantSelector from "./_components/VariantSelector.js";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   return { title: product ? product.name : "Product not found" };
 }
 
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const category = getCategories().find((c) => c.slug === product.category);
+  const categories = await getCategories();
+  const category = categories.find((c) => c.slug === product.category);
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2">

@@ -9,8 +9,8 @@ export const metadata = { title: "Shop" };
 
 export default async function ProductsPage({ searchParams }) {
   const current = parseCatalogSearchParams(await searchParams);
-  const facets = getFilterFacets();
-  const { items, total, page, totalPages } = getProducts(current);
+  const [facets, products] = await Promise.all([getFilterFacets(), getProducts(current)]);
+  const { items, total, page, totalPages } = products;
   const normalized = { ...current, page };
 
   return (

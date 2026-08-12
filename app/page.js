@@ -4,9 +4,8 @@ import { getCategories } from "@/lib/catalog/categories.js";
 import ProductGrid from "@/components/ProductGrid.js";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site.js";
 
-export default function Home() {
-  const featured = getFeaturedProducts(8);
-  const categories = getCategories();
+export default async function Home() {
+  const [featured, categories] = await Promise.all([getFeaturedProducts(8), getCategories()]);
 
   return (
     <div>
