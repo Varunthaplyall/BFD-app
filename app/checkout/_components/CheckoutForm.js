@@ -66,13 +66,17 @@ export default function CheckoutForm() {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ items: items.map((i) => ({ productId: i.productId, qty: i.qty, size: i.size, color: i.color })), address: values }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.errors?.[0] || json.message || "Order failed");
+      if (!res.ok) {
+        console.error("Order API error:", json);
+        throw new Error(json.errors?.[0] || json.message || "Order failed");
+      }
       clearCart();
       sessionStorage.removeItem("checkout-address");
-      router.push("/checkout/success");
+      window.location.href = "/checkout/success";
     } catch (err) {
       setApiError(err.message);
     } finally {
