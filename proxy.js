@@ -7,6 +7,9 @@ import { createRateLimiter } from "./lib/auth/rate-limit.js";
 // total attempts per IP (20/min) rather than only failed ones.
 const authLimiter = createRateLimiter({ limit: 20, windowMs: 60_000 });
 
+// Separate limiter for order placement (5/min per IP).
+const orderLimiter = createRateLimiter({ limit: 5, windowMs: 60_000 });
+
 // Next.js 16 renamed middleware → proxy. Runs on the Node.js runtime, so the
 // Auth.js auth() wrapper (JWT decode, no DB) works here. Only the matcher
 // paths hit this; everything else bypasses it.
@@ -27,7 +30,24 @@ export const proxy = auth((req) => {
     }
   }
 
+  // Rate-limit order creation
+  if (nextUrl.pathname === "/api/orders" && req.method === "POST") {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    if (!orderLimiter(ip)) {
+      return NextResponse.json(
+        { message: "Too many order attempts. Please try again later." },
+        { status: 429 }
+      );
+    }
+  }
+
   if (nextUrl.pathname.startsWith("/account") && !isLoggedIn) {
+    const loginUrl = new URL("/login", nextUrl.origin);
+    loginUrl.searchParams.set("callbackUrl", nextUrl.pathname + nextUrl.search);
+    return Response.redirect(loginUrl);
+  }
+
+  if (nextUrl.pathname.startsWith("/checkout") && !isLoggedIn) {
     const loginUrl = new URL("/login", nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", nextUrl.pathname + nextUrl.search);
     return Response.redirect(loginUrl);
@@ -43,7 +63,9 @@ export const config = {
     "/account/:path*",
     "/login",
     "/signup",
+    "/checkout/:path*",
     "/api/auth/callback/credentials",
     "/api/auth/signup",
+    "/api/orders",
   ],
 };

@@ -46,7 +46,7 @@ export function CartProvider({ children }) {
   const subtotal = cartSubtotal(state.items);
 
   return (
-    <CartContext.Provider value={{ items: state.items, addItem: add, updateQty: update, removeItem: remove, clearCart: clear, totalItems, subtotal }}>
+    <CartContext.Provider value={{ items: state.items, initialized: state.initialized, addItem: add, updateQty: update, removeItem: remove, clearCart: clear, totalItems, subtotal }}>
       {children}
     </CartContext.Provider>
   );
