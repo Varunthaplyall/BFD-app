@@ -89,3 +89,33 @@ describe("Order model", () => {
     expect(err.errors["items.0.qty"]).toBeDefined();
   });
 });
+
+describe("Order payment fields", () => {
+  it("accepts razorpayOrderId and razorpayPaymentId as nullable strings", () => {
+    const order = new Order({
+      user: anId(),
+      items: [validItem()],
+      shippingAddress: validAddress(),
+      subtotal: 100,
+      shippingFee: 0,
+      total: 100,
+      razorpayOrderId: "order_123",
+      razorpayPaymentId: "pay_456",
+    });
+    expect(order.razorpayOrderId).toBe("order_123");
+    expect(order.razorpayPaymentId).toBe("pay_456");
+  });
+
+  it("allows a pending order without razorpay ids", () => {
+    const order = new Order({
+      user: anId(),
+      items: [validItem()],
+      shippingAddress: validAddress(),
+      subtotal: 100,
+      shippingFee: 0,
+      total: 100,
+    });
+    expect(order.razorpayOrderId).toBeUndefined();
+    expect(order.razorpayPaymentId).toBeUndefined();
+  });
+});

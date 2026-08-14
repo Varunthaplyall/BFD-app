@@ -45,6 +45,9 @@ const orderSchema = new mongoose.Schema(
       enum: ["pending", "paid", "failed"],
       default: "pending",
     },
+    // Server-set Razorpay order id (from /api/payment/create-order), used to
+    // correlate the client checkout with the verified payment.
+    razorpayOrderId: { type: String, trim: true },
     // Set server-side only after Razorpay signature verification (Phase 5).
     razorpayPaymentId: { type: String, trim: true },
     orderStatus: {
