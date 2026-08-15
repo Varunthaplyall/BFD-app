@@ -8,6 +8,10 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
 
+vi.mock("@/components/RazorpayCheckout.js", () => ({
+  default: () => <button type="button">Pay now</button>,
+}));
+
 const items = [
   { productId: "64f000000000000000000001", slug: "classic-cotton-tee", name: "Classic Cotton Tee", price: 799, image: "/placeholders/p1.svg", size: "M", color: "black", qty: 2, stock: 5 },
 ];

@@ -6,6 +6,7 @@ import { formatINR } from "@/lib/format.js";
 import { useCart } from "@/components/CartProvider.js";
 import { validateAddress, validateCartItems } from "@/lib/orders/validation.js";
 import { calculateSubtotal, calculateShipping, calculateTotal } from "@/lib/orders/pricing.js";
+import RazorpayCheckout from "@/components/RazorpayCheckout.js";
 
 const FIELDS = [
   { name: "name", label: "Full name", type: "text", required: true },
@@ -30,6 +31,7 @@ export default function CheckoutForm() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState("");
+  const [orderId, setOrderId] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -74,9 +76,9 @@ export default function CheckoutForm() {
         console.error("Order API error:", json);
         throw new Error(json.errors?.[0] || json.message || "Order failed");
       }
+      setOrderId(json.orderId);
       clearCart();
       sessionStorage.removeItem("checkout-address");
-      window.location.href = "/checkout/success";
     } catch (err) {
       setApiError(err.message);
     } finally {
@@ -115,13 +117,22 @@ export default function CheckoutForm() {
             ))}
           </div>
           {apiError && <p className="text-red-600 dark:text-red-400">{apiError}</p>}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-full bg-black px-6 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
-          >
-            {submitting ? "Placing order..." : "Place order"}
-          </button>
+          {orderId ? (
+            <RazorpayCheckout
+              orderId={orderId}
+              total={total}
+              onSuccess={() => router.push(`/checkout/success?orderId=${orderId}`)}
+              onError={(msg) => setApiError(msg)}
+            />
+          ) : (
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-full bg-black px-6 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
+            >
+              {submitting ? "Placing order..." : "Place order"}
+            </button>
+          )}
         </form>
       </section>
       <aside className="border rounded-lg p-4 bg-zinc-50 dark:bg-zinc-900 dark:border-white/15">

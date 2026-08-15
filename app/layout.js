@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header.js";
 import Footer from "@/components/Footer.js";
 import { CartProvider } from "@/components/CartProvider.js";
+import RazorpayScript from "@/components/RazorpayScript.js";
 import { auth } from "@/auth.js";
 
 const geistSans = Geist({
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }) {
           <Header session={session} />
           <main className="flex-1">{children}</main>
           <Footer />
+          <RazorpayScript />
         </CartProvider>
       </body>
     </html>
