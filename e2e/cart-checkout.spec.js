@@ -74,7 +74,7 @@ test.describe("Cart and Checkout", () => {
     await expect(page).toHaveURL(/\/login\?callbackUrl=%2Fcheckout/);
   });
 
-  test("full checkout flow: signup, add to cart, checkout, success", async ({ page }) => {
+  test("full checkout flow: signup, add to cart, checkout, order created, pay button shown", async ({ page }) => {
     test.setTimeout(60000);
     const email = `e2e-${Date.now()}@example.com`;
 
@@ -103,14 +103,11 @@ test.describe("Cart and Checkout", () => {
     await page.getByLabel(/pin.?code/i).fill("560001");
     await page.getByLabel(/phone/i).fill("9876543210");
 
-    // Place order
+    // Place order - this now creates the order and shows the Razorpay pay button
     await page.getByRole("button", { name: /place order/i }).click();
 
-    // Should land on success page - wait for navigation
-    await page.waitForURL(/\/checkout\/success/, { timeout: 10000 });
-    await expect(page).toHaveURL(/\/checkout\/success/);
-    await expect(page.getByText(/order placed/i)).toBeVisible();
-    await expect(page.getByRole("link", { name: /view your orders/i })).toBeVisible();
+    // Should show the Razorpay pay button (not redirect to success yet)
+    await expect(page.getByRole("button", { name: /pay ₹/i })).toBeVisible({ timeout: 10000 });
   });
 
   test("checkout validation shows errors for required fields", async ({ page }) => {
@@ -130,7 +127,7 @@ test.describe("Cart and Checkout", () => {
 
     await page.goto("/checkout");
 
-    // Submit empty form
+    // Submit empty form - should validate before creating order
     await page.getByRole("button", { name: /place order/i }).click();
 
     // Should show validation error
