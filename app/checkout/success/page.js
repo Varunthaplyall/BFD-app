@@ -6,7 +6,7 @@ export default function CheckoutSuccess() {
     <div className="mx-auto max-w-6xl px-4 py-16 text-center">
       <h1 className="text-3xl font-semibold">Order placed!</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        Thank you for your order. We'll email you the confirmation and shipping details.
+        Thank you for your order. We&apos;ll email you the confirmation and shipping details.
       </p>
       <Link
         href="/account"

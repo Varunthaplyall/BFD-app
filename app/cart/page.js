@@ -12,7 +12,7 @@ export default function CartPage() {
     return (
       <div className="mx-auto max-w-6xl px-4 py-16 text-center">
         <h1 className="text-2xl font-semibold">Your cart is empty</h1>
-        <p className="mt-2 text-zinc-500">Looks like you haven't added anything yet.</p>
+        <p className="mt-2 text-zinc-500">Looks like you haven&apos;t added anything yet.</p>
         <Link
           href="/products"
           className="mt-6 inline-block rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
