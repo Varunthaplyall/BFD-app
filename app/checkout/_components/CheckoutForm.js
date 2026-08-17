@@ -5,8 +5,20 @@ import { useRouter } from "next/navigation";
 import { formatINR } from "@/lib/format.js";
 import { useCart } from "@/components/CartProvider.js";
 import { validateAddress, validateCartItems } from "@/lib/orders/validation.js";
-import { calculateSubtotal, calculateShipping, calculateTotal } from "@/lib/orders/pricing.js";
+import { calculateShipping } from "@/lib/orders/pricing.js";
+import { cartTotals } from "@/lib/cart/cart.js";
+import { splitCartByMode } from "@/lib/checkout/splitCart.js";
 import RazorpayCheckout from "@/components/RazorpayCheckout.js";
+
+// Calendar days for a rental line (inclusive) — mirrors lib/rental/dates.js.
+function rentalDaysCount(line) {
+  const start = new Date(line.startDate);
+  const ret = new Date(line.returnDate);
+  const msPerDay = 24 * 60 * 60 * 1000;
+  const startDay = Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate());
+  const retDay = Date.UTC(ret.getUTCFullYear(), ret.getUTCMonth(), ret.getUTCDate());
+  return Math.max(1, Math.round((retDay - startDay) / msPerDay) + 1);
+}
 
 const FIELDS = [
   { name: "name", label: "Full name", type: "text", required: true },
@@ -65,18 +77,52 @@ export default function CheckoutForm() {
     }
     setSubmitting(true);
     try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ items: items.map((i) => ({ productId: i.productId, qty: i.qty, size: i.size, color: i.color })), address: values }),
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        console.error("Order API error:", json);
-        throw new Error(json.errors?.[0] || json.message || "Order failed");
+      // 1) Reserve any rental lines first (server re-validates stock/dates).
+      const { rent, buy } = splitCartByMode(items);
+      for (const line of rent) {
+        const res = await fetch("/api/rentals/reserve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            items: [
+              {
+                productId: line.productId,
+                variantId: line.variantId,
+                qty: line.qty,
+              },
+            ],
+            startDate: line.startDate,
+            returnDate: line.returnDate,
+            pickupMethod: line.pickupMethod || "store",
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          throw new Error(json.errors?.[0] || json.message || "Reservation failed");
+        }
       }
-      setOrderId(json.orderId);
+
+      // 2) Place the buy order (if any buy lines remain).
+      if (buy.length > 0) {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            items: buy.map((i) => ({ productId: i.productId, qty: i.qty, size: i.size, color: i.color })),
+            address: values,
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          console.error("Order API error:", json);
+          throw new Error(json.errors?.[0] || json.message || "Order failed");
+        }
+        setOrderId(json.orderId);
+      } else {
+        setOrderId("rental");
+      }
       clearCart();
       sessionStorage.removeItem("checkout-address");
     } catch (err) {
@@ -86,9 +132,9 @@ export default function CheckoutForm() {
     }
   };
 
-  const subtotal = calculateSubtotal(items);
-  const shippingFee = calculateShipping(subtotal);
-  const total = calculateTotal(subtotal, shippingFee);
+  const totals = cartTotals(items);
+  const shippingFee = calculateShipping(totals.buySubtotal);
+  const total = totals.buySubtotal + shippingFee + totals.rentSubtotal + totals.depositTotal;
 
   return (
     <div className="flex flex-col gap-8 sm:grid sm:grid-cols-3">
@@ -139,14 +185,29 @@ export default function CheckoutForm() {
         <h2 className="mb-4 text-lg font-semibold">Order summary</h2>
         <ul className="space-y-3 mb-4">
           {items.map((item) => (
-            <li key={`${item.productId}:${item.size}:${item.color}`} className="flex justify-between text-sm">
-              <span>{item.name} × {item.qty}</span>
-              <span>{formatINR(item.price * item.qty)}</span>
+            <li key={`${item.productId}:${item.size}:${item.color}:${item.mode}`} className="flex justify-between text-sm">
+              <span>
+                {item.name} × {item.qty}
+                {item.mode === "rent" ? " (rent)" : ""}
+              </span>
+              <span>
+                {item.mode === "rent"
+                  ? formatINR(item.price * rentalDaysCount(item))
+                  : formatINR(item.price * item.qty)}
+              </span>
             </li>
           ))}
         </ul>
         <div className="space-y-2 text-sm border-t border-black/10 dark:border-white/15 pt-2">
-          <div className="flex justify-between"><span>Subtotal</span><span>{formatINR(subtotal)}</span></div>
+          {totals.buySubtotal > 0 && (
+            <div className="flex justify-between"><span>Items</span><span>{formatINR(totals.buySubtotal)}</span></div>
+          )}
+          {totals.rentSubtotal > 0 && (
+            <div className="flex justify-between"><span>Rental</span><span>{formatINR(totals.rentSubtotal)}</span></div>
+          )}
+          {totals.depositTotal > 0 && (
+            <div className="flex justify-between"><span>Deposit (refundable)</span><span>{formatINR(totals.depositTotal)}</span></div>
+          )}
           <div className="flex justify-between"><span>Shipping</span><span>{shippingFee === 0 ? "Free" : formatINR(shippingFee)}</span></div>
           <div className="flex justify-between font-semibold"><span>Total</span><span>{formatINR(total)}</span></div>
         </div>
