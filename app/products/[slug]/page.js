@@ -5,6 +5,8 @@ import { getProductBySlug } from "@/lib/catalog/products.js";
 import { getCategories } from "@/lib/catalog/categories.js";
 import { formatINR } from "@/lib/format.js";
 import VariantSelector from "./_components/VariantSelector.js";
+import WishlistButton from "./_components/WishlistButton.js";
+import ReviewsSection from "./_components/ReviewsSection.js";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -56,7 +58,17 @@ export default async function ProductDetailPage({ params }) {
           )}
         </div>
         <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{product.description}</p>
+        <div className="mt-4">
+          <WishlistButton
+            productId={String(product.id)}
+            name={product.name}
+            slug={product.slug}
+            image={product.images?.[0]}
+            price={product.price}
+          />
+        </div>
         <VariantSelector product={product} />
+        <ReviewsSection productId={String(product.id)} />
       </div>
     </div>
   );
