@@ -41,6 +41,21 @@ export default function AdminCoupons() {
     setCoupons((prev) => [{ _id: json.couponId, code, type, value: Number(value), active: true }, ...prev]);
   };
 
+  const toggleActive = async (c) => {
+    await fetch(`/api/admin/coupons/${c._id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ active: !c.active }),
+    });
+    setCoupons((prev) => prev.map((x) => (String(x._id) === String(c._id) ? { ...x, active: !x.active } : x)));
+  };
+
+  const remove = async (c) => {
+    await fetch(`/api/admin/coupons/${c._id}`, { method: "DELETE", credentials: "include" });
+    setCoupons((prev) => prev.filter((x) => String(x._id) !== String(c._id)));
+  };
+
   if (loading) return <p className="text-sm text-zinc-500">Loading…</p>;
 
   return (
@@ -70,8 +85,19 @@ export default function AdminCoupons() {
       <ul className="divide-y divide-black/10 dark:divide-white/15">
         {coupons.map((c) => (
           <li key={String(c._id)} className="flex items-center justify-between py-2">
-            <span className="font-medium">{c.code}</span>
-            <span className="text-sm text-zinc-500">{c.type} · {c.value}{c.type === "percentage" ? "%" : "₹"}</span>
+            <div>
+              <span className="font-medium">{c.code}</span>
+              <span className="ml-2 text-sm text-zinc-500">{c.type} · {c.value}{c.type === "percentage" ? "%" : "₹"}</span>
+              {!c.active && <span className="ml-2 text-xs text-zinc-400">(inactive)</span>}
+            </div>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => toggleActive(c)} className="rounded border border-black/20 px-2 py-1 text-xs dark:border-white/25">
+                {c.active ? "Deactivate" : "Activate"}
+              </button>
+              <button type="button" onClick={() => remove(c)} className="rounded border border-red-500 px-2 py-1 text-xs text-red-600">
+                Delete
+              </button>
+            </div>
           </li>
         ))}
       </ul>

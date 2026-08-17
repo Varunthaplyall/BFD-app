@@ -1,37 +1,33 @@
-// app/admin/page.js — dashboard
-import { getDashboardStats } from "@/lib/admin/stats.js";
-import { requireAdmin } from "@/lib/auth/session-callbacks.js";
-import { formatINR } from "@/lib/format.js";
+import Link from "next/link";
 
-export const metadata = { title: "Admin dashboard" };
+const BOARDS = [
+  { href: "/admin/products", label: "Products", desc: "Catalog & inventory" },
+  { href: "/admin/orders", label: "Orders", desc: "Customer purchases" },
+  { href: "/admin/rentals", label: "Rentals", desc: "Reservation calendar" },
+  { href: "/admin/custom-requests", label: "Custom requests", desc: "Bespoke costume pipeline" },
+  { href: "/admin/reviews", label: "Reviews", desc: "Moderate customer reviews" },
+  { href: "/admin/coupons", label: "Coupons", desc: "Offers & discounts" },
+];
 
-function StatCard({ label, value }) {
+export const metadata = {
+  title: "Admin · Balaji Fancy Dress",
+};
+
+export default function AdminDashboard() {
   return (
-    <div className="rounded-lg border border-black/10 p-4 dark:border-white/15">
-      <p className="text-sm text-zinc-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold">{value}</p>
-    </div>
-  );
-}
-
-export default async function AdminDashboardPage() {
-  const session = await requireAdmin();
-  if (!session) return null; // layout guards; this is a type-narrowing fallback
-
-  const stats = await getDashboardStats();
-
-  return (
-    <div>
-      <h1 className="mb-6 text-2xl font-semibold">Dashboard</h1>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        <StatCard label="Products" value={stats.totalProducts} />
-        <StatCard label="Active" value={stats.activeProducts} />
-        <StatCard label="Out of stock" value={stats.outOfStockProducts} />
-        <StatCard label="Low stock (≤5)" value={stats.lowStockProducts} />
-        <StatCard label="Orders" value={stats.totalOrders} />
-        <StatCard label="Paid orders" value={stats.paidOrders} />
-        <StatCard label="Pending payment" value={stats.pendingPaymentOrders} />
-        <StatCard label="Revenue (paid)" value={formatINR(stats.totalRevenue)} />
+    <div className="mx-auto max-w-4xl px-4 py-8">
+      <h1 className="mb-6 text-2xl font-semibold">Admin</h1>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {BOARDS.map((b) => (
+          <Link
+            key={b.href}
+            href={b.href}
+            className="rounded-lg border border-black/10 p-4 transition hover:border-black/40 dark:border-white/15 dark:hover:border-white/40"
+          >
+            <p className="font-semibold">{b.label}</p>
+            <p className="text-sm text-zinc-500">{b.desc}</p>
+          </Link>
+        ))}
       </div>
     </div>
   );
