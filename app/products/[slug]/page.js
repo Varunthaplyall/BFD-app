@@ -9,7 +9,17 @@ import VariantSelector from "./_components/VariantSelector.js";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  return { title: product ? product.name : "Product not found" };
+  if (!product) return { title: "Product not found" };
+  return {
+    title: product.name,
+    description: product.description || product.name,
+    openGraph: {
+      type: "website",
+      title: product.name,
+      description: product.description || product.name,
+      images: product.images?.length ? [product.images[0]] : undefined,
+    },
+  };
 }
 
 export default async function ProductDetailPage({ params }) {
