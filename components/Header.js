@@ -16,6 +16,11 @@ export default function Header({ session = null }) {
             Shop
           </Link>
           <CartLink />
+          {user?.role === "admin" && (
+            <Link href="/admin" className="text-sm font-medium hover:underline">
+              Admin
+            </Link>
+          )}
           {user ? (
             <Link href="/account" className="text-sm font-medium hover:underline">
               Account

@@ -16,6 +16,7 @@ const orderLimiter = createRateLimiter({ limit: 5, windowMs: 60_000 });
 export const proxy = auth((req) => {
   const { nextUrl, auth: session } = req;
   const isLoggedIn = !!session?.user;
+  const isAdmin = session?.user?.role === "admin";
 
   if (
     nextUrl.pathname === "/api/auth/callback/credentials" ||
@@ -47,7 +48,7 @@ export const proxy = auth((req) => {
     return Response.redirect(loginUrl);
   }
 
-  if (nextUrl.pathname.startsWith("/checkout") && !isLoggedIn) {
+  if (nextUrl.pathname.startsWith("/admin") && !isAdmin) {
     const loginUrl = new URL("/login", nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", nextUrl.pathname + nextUrl.search);
     return Response.redirect(loginUrl);
@@ -60,6 +61,7 @@ export const proxy = auth((req) => {
 
 export const config = {
   matcher: [
+    "/admin/:path*",
     "/account/:path*",
     "/login",
     "/signup",
