@@ -3,19 +3,27 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Brand tokens (Phase 16 design system) */
+  --brand: #6d28d9;        /* deep purple — festive, on-brand for costumes */
+  --brand-foreground: #ffffff;
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --radius-card: var(--radius);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --brand: #a78bfa;      /* lighter purple for dark mode contrast */
   }
 }
 
@@ -23,4 +31,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Visible focus ring for keyboard users (a11y) */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
