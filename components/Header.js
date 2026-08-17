@@ -15,6 +15,18 @@ export default function Header({ session = null }) {
           <Link href="/products" className="text-sm font-medium hover:underline">
             Shop
           </Link>
+          <Link href="/occasion/navratri" className="text-sm font-medium hover:underline">
+            Occasions
+          </Link>
+          <Link href="/about" className="text-sm font-medium hover:underline">
+            About
+          </Link>
+          <Link href="/faq" className="text-sm font-medium hover:underline">
+            FAQ
+          </Link>
+          <Link href="/store" className="text-sm font-medium hover:underline">
+            Store
+          </Link>
           <CartLink />
           {user?.role === "admin" && (
             <Link href="/admin" className="text-sm font-medium hover:underline">
