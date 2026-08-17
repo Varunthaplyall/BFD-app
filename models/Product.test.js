@@ -27,14 +27,17 @@ describe("Product model", () => {
     expect(p.slug).toBe("summer-tee");
   });
 
-  it("rejects a variant with negative stock", () => {
+  it("rejects a variant with negative stock or rentalStock", () => {
     const err = new Product({
-      name: "Tee",
-      slug: "tee",
-      price: 100,
-      variants: [{ size: "M", color: "black", stock: -5 }],
+      name: "Tee", slug: "tee", price: 100,
+      variants: [{ size: "M", color: "black", stock: -5, rentalStock: 0 }],
     }).validateSync();
     expect(err.errors["variants.0.stock"]).toBeDefined();
+    const err2 = new Product({
+      name: "Tee", slug: "tee", price: 100,
+      variants: [{ size: "M", color: "black", stock: 0, rentalStock: -1 }],
+    }).validateSync();
+    expect(err2.errors["variants.0.rentalStock"]).toBeDefined();
   });
 
   it("derives deduped sizes and colors from variants on validate", async () => {
@@ -43,9 +46,9 @@ describe("Product model", () => {
       slug: "tee",
       price: 100,
       variants: [
-        { size: "M", color: "black", stock: 3 },
-        { size: "L", color: "black", stock: 2 },
-        { size: "M", color: "white", stock: 1 },
+        { size: "M", color: "black", stock: 3, rentalStock: 1 },
+        { size: "L", color: "black", stock: 2, rentalStock: 1 },
+        { size: "M", color: "white", stock: 1, rentalStock: 0 },
       ],
     });
 
@@ -60,7 +63,7 @@ describe("Product model", () => {
       name: "Tee",
       slug: "tee",
       price: 100,
-      variants: [{ size: "", color: "", stock: 1 }],
+      variants: [{ size: "", color: "", stock: 1, rentalStock: 0 }],
     });
 
     // The derive hook runs first (skipping the blank facets), then validation
@@ -68,5 +71,51 @@ describe("Product model", () => {
     await expect(p.validate()).rejects.toBeDefined();
     expect(p.sizes).toHaveLength(0);
     expect(p.colors).toHaveLength(0);
+  });
+
+  // --- Phase 8 ---
+  it("defaults fulfillment to sale-only and new fields to empty", () => {
+    const p = new Product({ name: "Tee", slug: "tee", price: 100 });
+    expect(p.fulfillment).toMatchObject({ sale: true, rental: false });
+    expect(p.occasion).toHaveLength(0);
+    expect(p.ageGroup).toHaveLength(0);
+    expect(p.badges).toHaveLength(0);
+    expect(p.customAvailable).toBe(false);
+  });
+
+  it("requires rentalPricePerDay + securityDeposit when rental is enabled", async () => {
+    const p = new Product({
+      name: "Krishna", slug: "krishna", price: 899,
+      fulfillment: { sale: false, rental: true },
+      variants: [{ size: "M", color: "yellow", stock: 0, rentalStock: 2 }],
+    });
+    // validate() rejects (does not return) on failure once a pre-validate hook
+    // calls invalidate(); assert the thrown ValidationError carries both fields.
+    await expect(p.validate()).rejects.toMatchObject({
+      errors: {
+        rentalPricePerDay: expect.anything(),
+        securityDeposit: expect.anything(),
+      },
+    });
+  });
+
+  it("accepts a valid rental product with price, deposit and rental stock", async () => {
+    const p = new Product({
+      name: "Krishna", slug: "krishna", price: 899,
+      fulfillment: { sale: true, rental: true },
+      rentalPricePerDay: 299, securityDeposit: 500,
+      characterType: "mythological", occasion: ["school"], gender: "boys",
+      ageGroup: ["4-6"], material: "satin", includedItems: ["flute"],
+      badges: ["new"], customAvailable: true,
+      variants: [{ size: "M", color: "yellow", stock: 5, rentalStock: 3 }],
+    });
+    expect(await p.validate()).toBeUndefined();
+  });
+
+  it("rejects an unknown gender enum value", () => {
+    const err = new Product({
+      name: "X", slug: "x", price: 100, gender: "martian",
+    }).validateSync();
+    expect(err.errors.gender).toBeDefined();
   });
 });

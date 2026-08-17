@@ -15,7 +15,7 @@ async function seed() {
   for (const c of mockCategories) {
     const doc = await Category.findOneAndUpdate(
       { slug: c.slug },
-      { $set: { name: c.name, description: c.description } },
+      { $set: { name: c.name, description: c.description, kind: c.kind ?? "category" } },
       { upsert: true, new: true, runValidators: true }
     );
     categoryBySlug.set(c.slug, doc._id);
@@ -27,6 +27,16 @@ async function seed() {
       description: p.description,
       price: p.price,
       category: categoryBySlug.get(p.category),
+      fulfillment: p.fulfillment,
+      customAvailable: p.customAvailable ?? false,
+      characterType: p.characterType ?? null,
+      occasion: p.occasion ?? [],
+      gender: p.gender ?? null,
+      ageGroup: p.ageGroup ?? [],
+      material: p.material ?? null,
+      includedItems: p.includedItems ?? [],
+      tags: p.tags ?? [],
+      badges: p.badges ?? [],
       variants: p.variants,
       sizes: p.sizes,
       colors: p.colors,
@@ -34,6 +44,11 @@ async function seed() {
       isActive: p.isActive,
       createdAt: new Date(p.createdAt),
     };
+    // Rental fields are meaningful only when rental is enabled.
+    if (p.fulfillment?.rental) {
+      set.rentalPricePerDay = p.rentalPricePerDay;
+      set.securityDeposit = p.securityDeposit;
+    }
     // compareAtPrice is optional in the seed; omit the key when absent so the
     // stored doc has no null/undefined compareAtPrice.
     if (p.compareAtPrice != null) set.compareAtPrice = p.compareAtPrice;
