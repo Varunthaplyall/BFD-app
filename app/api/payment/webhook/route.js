@@ -28,6 +28,7 @@ export async function POST(req) {
       razorpayOrderId: payment?.order_id,
       razorpayPaymentId: payment?.id,
       razorpaySignature: signature,
+      alreadyVerified: true,
     });
   }
 

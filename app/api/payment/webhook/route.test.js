@@ -45,6 +45,7 @@ describe("POST /api/payment/webhook", () => {
       razorpayOrderId: "rzp_o1",
       razorpayPaymentId: "pay_1",
       razorpaySignature: "valid_signature",
+      alreadyVerified: true,
     });
   });
 
