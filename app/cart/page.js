@@ -1,14 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { formatINR } from "@/lib/format.js";
 import { useCart } from "@/components/CartProvider.js";
-import { cartKey } from "@/lib/cart/cart.js";
-import { rentalSubtotalFor } from "@/lib/cart/cart.js";
+import { cartKey, rentalSubtotalFor, cartTotals } from "@/lib/cart/cart.js";
+import CouponField from "./_components/CouponField.js";
 
 export default function CartPage() {
-  const { items, updateQty, removeItem, subtotal, clearCart } = useCart();
+  const { items, updateQty, removeItem, subtotal } = useCart();
+  const [coupon, setCoupon] = useState(null);
 
   if (items.length === 0) {
     return (
@@ -26,6 +28,16 @@ export default function CartPage() {
   }
 
   const rentLines = items.filter((i) => i.mode === "rent");
+  const totals = cartTotals(items);
+  const buySubtotal = totals.buySubtotal;
+  const couponDiscount = coupon && coupon.discount > 0 ? Math.min(coupon.discount, buySubtotal) : 0;
+
+  const onApply = (applied) => {
+    setCoupon(applied);
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("applied-coupon", JSON.stringify(applied));
+    }
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -94,6 +106,18 @@ export default function CartPage() {
           );
         })}
       </ul>
+
+      {buySubtotal > 0 && (
+        <div className="mt-6 max-w-sm">
+          <CouponField subtotal={buySubtotal} onApply={onApply} />
+          {coupon && couponDiscount > 0 && (
+            <p className="mt-2 text-sm text-green-600 dark:text-green-400">
+              {coupon.code} applied: −{formatINR(couponDiscount)}
+            </p>
+          )}
+        </div>
+      )}
+
       <div className="mt-6 flex justify-between items-center">
         <p className="text-lg font-semibold">Subtotal: {formatINR(subtotal)}</p>
         <div className="flex gap-3">

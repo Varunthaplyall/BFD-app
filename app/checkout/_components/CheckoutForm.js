@@ -105,6 +105,13 @@ export default function CheckoutForm() {
 
       // 2) Place the buy order (if any buy lines remain).
       if (buy.length > 0) {
+        let coupon = null;
+        if (typeof window !== "undefined") {
+          const stored = sessionStorage.getItem("applied-coupon");
+          if (stored) {
+            try { coupon = JSON.parse(stored); } catch { coupon = null; }
+          }
+        }
         const res = await fetch("/api/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -112,6 +119,7 @@ export default function CheckoutForm() {
           body: JSON.stringify({
             items: buy.map((i) => ({ productId: i.productId, qty: i.qty, size: i.size, color: i.color })),
             address: values,
+            couponCode: coupon?.code || null,
           }),
         });
         const json = await res.json();
@@ -125,6 +133,7 @@ export default function CheckoutForm() {
       }
       clearCart();
       sessionStorage.removeItem("checkout-address");
+      sessionStorage.removeItem("applied-coupon");
     } catch (err) {
       setApiError(err.message);
     } finally {
