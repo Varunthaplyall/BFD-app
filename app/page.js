@@ -19,19 +19,6 @@ const RENTAL_STEPS = [
 export default async function Home() {
   const featured = await getFeaturedProducts(8);
 
-  // Broad "shop by category" buckets. Occasions like Navratri + Diwali are grouped
-  // under a single "Festivals" bucket (Diwali is not its own tile); life occasions
-  // such as School Functions and Birthday Parties stand alone. Each link points at the
-  // existing PLP occasion filter, so nothing 404s.
-  const bySlug = Object.fromEntries(OCCASIONS.map((o) => [o.slug, o]));
-  const BROAD_CATEGORIES = [
-    { name: "Festivals", members: [bySlug.navratri, bySlug.diwali] },
-    bySlug["school-function"],
-    bySlug.birthday,
-    bySlug.halloween,
-    bySlug["themed-party"],
-  ].filter(Boolean);
-
   return (
     <div>
       {/* 1. Hero — "cast wall" of characters, not abstract shapes (§5.1) */}
@@ -93,43 +80,6 @@ export default async function Home() {
               <p className="font-semibold">{o.name}</p>
               <p className="mt-1 text-sm text-zinc-500">{o.blurb}</p>
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Shop by broader category — festivals + life occasions as broad buckets */}
-      <section className="mx-auto max-w-6xl px-4 pb-10">
-        <h2 className="mb-6 font-display text-2xl">Shop by category</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {BROAD_CATEGORIES.map((b) => (
-            <div
-              key={b.name}
-              className="rounded-lg border border-black/10 p-6 dark:border-white/15"
-            >
-              {b.members ? (
-                <>
-                  <p className="font-semibold">{b.name}</p>
-                  <div className="mt-2 flex flex-col gap-1">
-                    {b.members.map((m) => (
-                      <Link
-                        key={m.slug}
-                        href={`/products?occasion=${m.slug}`}
-                        className="text-sm text-zinc-500 hover:underline dark:text-zinc-400"
-                      >
-                        {m.name}
-                      </Link>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <Link
-                  href={`/products?occasion=${b.slug}`}
-                  className="text-sm font-medium hover:underline"
-                >
-                  {b.name}
-                </Link>
-              )}
-            </div>
           ))}
         </div>
       </section>
