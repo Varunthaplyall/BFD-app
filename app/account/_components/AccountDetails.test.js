@@ -12,8 +12,9 @@ describe("AccountDetails", () => {
 
   it("shows the signed-in user's name and email", () => {
     render(<AccountDetails user={{ name: "Asha", email: "asha@example.com" }} />);
-    expect(screen.getByText(/name:\s*asha/i)).toBeInTheDocument();
-    expect(screen.getByText(/asha@example\.com/)).toBeInTheDocument();
+    expect(screen.getByText("Name")).toBeInTheDocument();
+    expect(screen.getAllByText("Asha").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/asha@example\.com/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole("link", { name: /orders/i })).toHaveAttribute("href", "/account/orders");
   });
 

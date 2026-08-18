@@ -7,6 +7,7 @@ import CartLink from "./CartLink.js";
 import MegaMenu from "./MegaMenu.js";
 import SearchBox from "./SearchBox.js";
 import Drawer from "./ui/Drawer.js";
+import AccountMenu from "./AccountMenu.js";
 
 export default function Header({ session = null, categories = [], occasions = [], characters = [], searchSuggestions = [] }) {
   const user = session?.user ?? null;
@@ -41,15 +42,8 @@ export default function Header({ session = null, categories = [], occasions = []
             <SearchBox suggestions={searchSuggestions} />
           </div>
           <CartLink />
-          {user?.role === "admin" && (
-            <Link href="/admin" className="hidden text-sm font-medium hover:underline md:inline">
-              Admin
-            </Link>
-          )}
           {user ? (
-            <Link href="/account" className="text-sm font-medium hover:underline">
-              {user.name?.split(" ")[0] || "Account"}
-            </Link>
+            <AccountMenu user={user} />
           ) : (
             <Link href="/login" className="text-sm font-medium hover:underline">
               Login
@@ -96,7 +90,7 @@ export default function Header({ session = null, categories = [], occasions = []
             ))}
             {user ? (
               <Link href="/account" onClick={() => setMenuOpen(false)} className="text-sm font-medium hover:underline">
-                Account
+                My account
               </Link>
             ) : (
               <Link href="/login" onClick={() => setMenuOpen(false)} className="text-sm font-medium hover:underline">
@@ -105,7 +99,7 @@ export default function Header({ session = null, categories = [], occasions = []
             )}
             {user?.role === "admin" && (
               <Link href="/admin" onClick={() => setMenuOpen(false)} className="text-sm font-medium hover:underline">
-                Admin
+                Control center
               </Link>
             )}
           </nav>

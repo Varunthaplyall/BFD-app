@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import Header from "./Header.js";
 import { SITE_NAME, OCCASIONS, CHARACTER_TYPES } from "../lib/site.js";
 
@@ -31,16 +31,20 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: /login/i })).toHaveAttribute("href", "/login");
   });
 
-  it("shows an Account link when signed in", () => {
+  it("shows an Account menu (avatar) when signed in, not a bare username", () => {
     render(<Header session={{ user: { name: "Asha", email: "asha@example.com" } }} {...baseProps} />);
-    expect(screen.getByRole("link", { name: "Asha" })).toHaveAttribute("href", "/account");
+    expect(screen.getByRole("button", { name: /account menu/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Asha" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /login/i })).not.toBeInTheDocument();
   });
 
-  it("offers an Admin link for admin users", () => {
+  it("offers a Store dashboard link for admin users (in the account menu)", () => {
     render(
       <Header session={{ user: { name: "Asha", role: "admin", email: "a@b.com" } }} {...baseProps} />
     );
-    expect(screen.getByRole("link", { name: /admin/i })).toHaveAttribute("href", "/admin");
+    // Label only appears once the account menu is opened.
+    const trigger = screen.getByRole("button", { name: /account menu/i });
+    fireEvent.click(trigger);
+    expect(screen.getByRole("link", { name: /control center/i })).toHaveAttribute("href", "/admin");
   });
 });
