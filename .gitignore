@@ -41,6 +41,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# runtime-uploaded images (admin product uploads land here)
+/public/uploads/
+
 # local model-routing / harness config (machine-specific, may hold tokens)
 /settings.json
 /.claude/
