@@ -5,12 +5,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 function emptyVariant() {
   return { size: "", color: "", stock: 0 };
 }
 
-export default function ProductForm({ product, categories }) {
+export default function ProductForm({ product, categories, occasions = [] }) {
   const router = useRouter();
   const isEdit = Boolean(product);
 
@@ -20,6 +21,7 @@ export default function ProductForm({ product, categories }) {
   const [price, setPrice] = useState(product?.price ?? "");
   const [compareAtPrice, setCompareAtPrice] = useState(product?.compareAtPrice ?? "");
   const [category, setCategory] = useState(product?.category ?? (categories[0]?.id ?? ""));
+  const [occasion, setOccasion] = useState(product?.occasion ?? []);
   const [variants, setVariants] = useState(
     product?.variants?.length ? product.variants.map((v) => ({ size: v.size, color: v.color, stock: v.stock })) : [emptyVariant()]
   );
@@ -62,6 +64,7 @@ export default function ProductForm({ product, categories }) {
       category,
       variants: variants.map((v) => ({ ...v, stock: Number(v.stock) })),
       images,
+      occasion,
       isActive,
     };
     const url = isEdit ? `/api/admin/products/${product.id}` : "/api/admin/products";
@@ -112,6 +115,36 @@ export default function ProductForm({ product, categories }) {
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
         </select>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-sm font-medium">Occasions (groups this product on the storefront)</span>
+        {occasions.length === 0 ? (
+          <p className="text-sm text-zinc-500">
+            No occasions yet — create one in{" "}
+            <Link href="/admin/occasions" className="underline">Occasions</Link>.
+          </p>
+        ) : (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {occasions.map((o) => {
+              const checked = occasion.includes(o.slug);
+              return (
+                <label key={o.slug} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(e) =>
+                      setOccasion((prev) =>
+                        e.target.checked ? [...prev, o.slug] : prev.filter((s) => s !== o.slug)
+                      )
+                    }
+                  />
+                  {o.name}
+                </label>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div>
