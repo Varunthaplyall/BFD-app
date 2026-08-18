@@ -92,6 +92,11 @@ export default function RentalPanel({ product, variantId, onAdd }) {
           {available > 0 ? `${available} available` : "Fully booked for these dates"} · {days} day{days === 1 ? "" : "s"}
         </p>
       )}
+      {/* Deposit is its own line item, never folded into the price (design plan §7.2) */}
+      <div className="mt-3 rounded-lg bg-stage-green/10 p-3 text-sm text-stage-green dark:bg-stage-green/20">
+        <span className="font-medium">Refundable deposit: {formatINR(product.securityDeposit)}</span>
+        <span className="block text-xs text-zinc-500">Returned when the costume comes back.</span>
+      </div>
       <button
         type="button"
         onClick={handleAdd}
