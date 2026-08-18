@@ -14,6 +14,7 @@
     "test:e2e:install": "playwright install chromium",
     "seed": "node --env-file=.env.local scripts/seed.js",
     "seed-admin": "node --env-file=.env.local scripts/seed-admin.js",
+    "seed-occasions": "node --env-file=.env.local scripts/seed-occasions.js",
     "pretest:e2e": "npm run seed"
   },
   "dependencies": {

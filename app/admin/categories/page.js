@@ -9,7 +9,7 @@ export default async function AdminCategoriesPage() {
   const session = await requireAdmin();
   if (!session) return null;
 
-  const categories = await listCategories();
+  const categories = await listCategories({ kind: "category" });
   return (
     <div>
       <h1 className="mb-6 text-2xl font-semibold">Categories</h1>

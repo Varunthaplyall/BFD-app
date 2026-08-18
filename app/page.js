@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getFeaturedProducts } from "@/lib/catalog/products.js";
-import { OCCASIONS, SITE_NAME, SITE_TAGLINE } from "@/lib/site.js";
+import { getOccasions } from "@/lib/catalog/categories.js";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/site.js";
 import ProductGrid from "@/components/ProductGrid.js";
+import OccasionStrip from "@/components/OccasionStrip.js";
 import { MaskIcon, CalendarRibbonIcon, PriceTagIcon } from "@/components/icons.js";
 
 export const metadata = { title: "Home" };
@@ -18,6 +20,7 @@ const RENTAL_STEPS = [
 
 export default async function Home() {
   const featured = await getFeaturedProducts(8);
+  const occasions = await getOccasions();
 
   return (
     <div>
@@ -67,21 +70,10 @@ export default async function Home() {
         <ProductGrid products={featured} />
       </section>
 
-      {/* 3. Shop by Occasion (§5.3) */}
+      {/* 3. Shop by Occasion (§5.3) — DB-backed, overflow-safe via OccasionStrip */}
       <section className="mx-auto max-w-6xl px-4 py-10">
         <h2 className="mb-6 font-display text-2xl">Shop by occasion</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {OCCASIONS.map((o) => (
-            <Link
-              key={o.slug}
-              href={`/occasion/${o.slug}`}
-              className="rounded-lg border border-black/10 p-6 transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-            >
-              <p className="font-semibold">{o.name}</p>
-              <p className="mt-1 text-sm text-zinc-500">{o.blurb}</p>
-            </Link>
-          ))}
-        </div>
+        <OccasionStrip occasions={occasions} />
       </section>
 
       {/* 5. How rental works (§5.5) */}

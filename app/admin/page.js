@@ -7,6 +7,8 @@ const BOARDS = [
   { href: "/admin/custom-requests", label: "Custom requests", desc: "Bespoke costume pipeline" },
   { href: "/admin/reviews", label: "Reviews", desc: "Moderate customer reviews" },
   { href: "/admin/coupons", label: "Coupons", desc: "Offers & discounts" },
+  { href: "/admin/categories", label: "Categories", desc: "Clothing taxonomy" },
+  { href: "/admin/occasions", label: "Occasions", desc: "Festivals & events — group products" },
 ];
 
 export const metadata = {
@@ -15,9 +17,14 @@ export const metadata = {
 
 export default function AdminDashboard() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-semibold">Admin</h1>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Admin</h1>
+        <Link href="/" className="text-sm font-medium text-zinc-500 hover:underline">
+          View store
+        </Link>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {BOARDS.map((b) => (
           <Link
             key={b.href}
