@@ -7,6 +7,16 @@ import { connectToDatabase } from "../lib/db.js";
 import Category from "../models/Category.js";
 import { OCCASIONS } from "../lib/site.js";
 
+// Banner image per occasion slug (generated photos in /public/images).
+const OCCASION_IMAGES = {
+  navratri: "/images/occasion-navratri.png",
+  diwali: "/images/occasion-diwali.png",
+  "school-function": "/images/occasion-school-function.png",
+  halloween: "/images/occasion-halloween.png",
+  birthday: "/images/occasion-birthday.png",
+  "themed-party": "/images/occasion-themed-party.png",
+};
+
 async function seedOccasions() {
   await connectToDatabase();
   let created = 0;
@@ -17,10 +27,17 @@ async function seedOccasions() {
       existing.kind = "occasion";
       existing.name = o.name;
       existing.description = o.blurb;
+      existing.image = OCCASION_IMAGES[o.slug] || existing.image;
       await existing.save();
       updated += 1;
     } else {
-      await Category.create({ name: o.name, slug: o.slug, description: o.blurb, kind: "occasion" });
+      await Category.create({
+        name: o.name,
+        slug: o.slug,
+        description: o.blurb,
+        kind: "occasion",
+        image: OCCASION_IMAGES[o.slug] || null,
+      });
       created += 1;
     }
   }

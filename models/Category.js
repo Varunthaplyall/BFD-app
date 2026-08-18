@@ -18,6 +18,9 @@ const categorySchema = new mongoose.Schema(
       default: "category",
     },
     parent: { type: mongoose.Schema.Types.ObjectId, ref: "Category", default: null },
+    // Optional banner image URL (e.g. /images/occasion-diwali.png) shown on
+    // occasion tiles and the occasion landing page header.
+    image: { type: String, trim: true },
   },
   { timestamps: true }
 );

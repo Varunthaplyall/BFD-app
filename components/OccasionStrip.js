@@ -22,10 +22,21 @@ export default function OccasionStrip({ occasions, initial = 8 }) {
           <Link
             key={o.slug}
             href={`/occasion/${o.slug}`}
-            className="rounded-lg border border-black/10 p-6 transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
+            className="group block overflow-hidden rounded-lg border border-black/10 transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
           >
-            <p className="font-semibold">{o.name}</p>
-            {o.description && <p className="mt-1 text-sm text-zinc-500">{o.description}</p>}
+            {o.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={o.image}
+                alt={o.name}
+                className="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+            )}
+            <div className="p-4">
+              <p className="font-semibold">{o.name}</p>
+              {o.description && <p className="mt-1 text-sm text-zinc-500">{o.description}</p>}
+            </div>
           </Link>
         ))}
       </div>

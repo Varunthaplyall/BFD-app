@@ -36,6 +36,16 @@ export default async function OccasionPage({ params }) {
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">{occasion.description}</p>
       )}
 
+      {occasion.image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={occasion.image}
+          alt={occasion.name}
+          className="mt-6 aspect-[21/9] w-full rounded-2xl object-cover"
+          loading="lazy"
+        />
+      )}
+
       {total === 0 ? (
         <p className="py-16 text-center text-zinc-500">
           No costumes listed for this occasion yet —{" "}
