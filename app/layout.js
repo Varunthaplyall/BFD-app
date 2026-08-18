@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header.js";
 import Footer from "@/components/Footer.js";
@@ -7,11 +7,24 @@ import RazorpayScript from "@/components/RazorpayScript.js";
 import { auth } from "@/auth.js";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site.js";
 
-const geistSans = Geist({
+// Body — humanist grotesque chosen for clean rendering on budget Android devices
+// (design-build plan §3.2). Exposed as --font-geist-sans so body + `font-sans` use it.
+const geistSans = Plus_Jakarta_Sans({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
+// Display — condensed poster face for H1/H2, section headers, mode-switcher tabs,
+// occasion banners (the "marquee signage" reference). Exposed as --font-display.
+const display = Anton({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+// Mono — numbers only (prices, rental dates, deposit amounts, order numbers).
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -44,7 +57,7 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${display.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>

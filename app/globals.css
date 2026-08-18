@@ -1,40 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  /* Brand tokens (Phase 16 design system) */
-  --brand: #6d28d9;        /* deep purple — festive, on-brand for costumes */
-  --brand-foreground: #ffffff;
-  --radius: 0.75rem;
-}
-
+/* ===========================================================================
+   Balaji Fancy Dress — design tokens (Phase 17, design-build plan §3)
+   Tailwind v4: tokens declared in @theme are exposed as utilities
+   (e.g. --color-ink -> bg-ink, text-ink; --color-brand already existed).
+   =========================================================================== */
 @theme inline {
+  /* Neutrals */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+
+  /* Brand anchor + accents */
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-marigold: var(--marigold);
+  --color-stage-green: var(--stage-green);
+  --color-confetti: var(--confetti);
+
+  --font-display: var(--font-display);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --radius-card: var(--radius);
 }
 
+:root {
+  /* Surface + ink */
+  --background: #faf8f4;      /* Paper — barely-warm off-white, not cream */
+  --paper: #faf8f4;
+  --foreground: #17151c;      /* Curtain — warm near-black, never pure #000 */
+  --ink: #17151c;
+
+  /* Brand anchor (Phase 16) */
+  --brand: #6d28d9;           /* Velvet */
+  --brand-foreground: #ffffff;
+  --radius: 0.75rem;
+
+  /* Accents (design-build plan §3.1) */
+  --marigold: #f2a81d;        /* Marigold — primary CTA, used sparingly */
+  --stage-green: #1b8a5a;     /* Stage Green — rental available / deposit refunded */
+  --confetti: #e24585;        /* Confetti — wishlist / limited, tertiary */
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --brand: #a78bfa;      /* lighter purple for dark mode contrast */
+    --background: #0d0b12;    /* warm-tinted near-black in dark mode */
+    --paper: #141118;         /* slightly lifted surface for cards */
+    --foreground: #f3f0ea;
+    --ink: #f3f0ea;
+    --brand: #a78bfa;         /* lighter Velvet for dark contrast */
+    --marigold: #f4b440;      /* brightened for dark contrast */
+    --stage-green: #34c07e;
+    --confetti: #f06aa0;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* font-family intentionally NOT set here — the display/body faces are wired
+     via next/font in layout.js and exposed as --font-display / --font-geist-sans.
+     Setting Arial here previously overrode the brand font (the "Arial bug"). */
 }
 
-/* Visible focus ring for keyboard users (a11y) */
+/* Visible focus ring for keyboard users (a11y) — brand token, not browser default */
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+
+/* ===========================================================================
+   The Costume Pass motif (design-build plan §1, §3.3)
+   Reusable structural device: a photo/details split, dashed tear-line, and a
+   circular die-cut notch. Implemented as @layer components utilities so the
+   "Tailwind utilities only" convention is respected and reuse is centralized.
+   =========================================================================== */
+@layer components {
+  /* Dashed perforated tear-line between the photo half and the details half */
+  .pass-tear {
+    background-image: linear-gradient(
+      to right,
+      currentColor 0 6px,
+      transparent 6px 12px
+    );
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    opacity: 0.4;
+    height: 2px;
+  }
+
+  /* Circular die-cut notch — used at the tear midpoint to sell the "ticket" feel */
+  .pass-notch {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background: var(--background);
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+
+  /* The Pass container: rounded imagery side, sharp "paperwork" side is handled
+     per-use, but the container provides the shared corner radius + overflow clip
+     so the notch sits cleanly on the seam. */
+  .pass {
+    position: relative;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .dark .pass {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
 }
