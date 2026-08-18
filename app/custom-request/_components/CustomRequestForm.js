@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { validateCustomRequest } from "@/lib/custom/validation.js";
 
 // Customer-facing custom costume request form. Validates client-side, submits to
@@ -72,11 +73,15 @@ export default function CustomRequestForm({ onSuccess }) {
 
   if (done) {
     return (
-      <div className="rounded-lg border border-green-500/30 bg-green-50 p-6 text-center dark:bg-green-950">
-        <p className="text-lg font-semibold">Request submitted</p>
+      <div className="rounded-2xl border border-stage-green/30 bg-stage-green/10 p-6 text-center dark:bg-stage-green/20">
+        <p className="font-display text-xl">Request submitted</p>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Our team will review and get back to you with a quotation.
+          We&apos;ll message you a quote within 2 days. Meanwhile, browse ready costumes —
+          most characters are already in the catalog.
         </p>
+        <Link href="/products" className="mt-4 inline-block rounded-full border border-ink/20 px-5 py-2 text-sm font-medium hover:bg-ink/5 dark:border-white/25">
+          Browse costumes
+        </Link>
       </div>
     );
   }

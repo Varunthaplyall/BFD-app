@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import RentalPanel from "./RentalPanel.js";
 import { CartProvider } from "@/components/CartProvider.js";
+import { ToastProvider } from "@/components/ToastProvider.js";
 
 const PRODUCT = {
   id: "64f0000000000000000000a1",
@@ -15,7 +16,9 @@ const PRODUCT = {
 const renderPanel = (props) =>
   render(
     <CartProvider>
-      <RentalPanel product={PRODUCT} variantId="vid1" {...props} />
+      <ToastProvider>
+        <RentalPanel product={PRODUCT} variantId="vid1" {...props} />
+      </ToastProvider>
     </CartProvider>
   );
 

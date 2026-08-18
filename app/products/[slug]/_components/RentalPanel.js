@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { formatINR } from "@/lib/format.js";
 import { rentalDays } from "@/lib/rental/dates.js";
 import { useCart } from "@/components/CartProvider.js";
+import { useToast } from "@/components/ToastProvider.js";
 
 // PDP rental panel. Lets the shopper pick a date window, shows live availability
 // (fetched from /api/rentals/availability — the server is the source of truth),
@@ -11,6 +12,7 @@ import { useCart } from "@/components/CartProvider.js";
 // server-side at reservation time.
 export default function RentalPanel({ product, variantId, onAdd }) {
   const cart = useCart();
+  const { toast } = useToast();
   const add = onAdd || cart.addItem;
   const [startDate, setStartDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
@@ -56,6 +58,7 @@ export default function RentalPanel({ product, variantId, onAdd }) {
       returnDate,
       stock: null,
     });
+    toast("Added to cart (rent)", { tone: "success" });
   };
 
   return (
