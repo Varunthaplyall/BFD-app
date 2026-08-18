@@ -31,6 +31,7 @@ export default function ProductForm({ product, categories, occasions = [] }) {
   const [dragOver, setDragOver] = useState(false);
   const [isActive, setIsActive] = useState(product?.isActive !== false);
   const [errors, setErrors] = useState([]);
+  const [submitting, setSubmitting] = useState(false);
 
   function updateVariant(index, field, value) {
     setVariants((prev) => prev.map((v, i) => (i === index ? { ...v, [field]: value } : v)));

@@ -6,6 +6,11 @@ import { verifyPassword } from "./lib/auth/password.js";
 import { sessionCallbacks } from "./lib/auth/session-callbacks.js";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  // Infer the host from the incoming request instead of relying solely on
+  // NEXTAUTH_URL. Prevents authjs CSRF/callback host mismatches when the app is
+  // served from a different origin/port than NEXTAUTH_URL (e.g. localhost:3001
+  // with NEXTAUTH_URL set to :3000), which otherwise causes "MissingCSRF".
+  trustHost: true,
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers: [
