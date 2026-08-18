@@ -7,8 +7,7 @@ const BOARDS = [
   { href: "/admin/custom-requests", label: "Custom requests", desc: "Bespoke costume pipeline" },
   { href: "/admin/reviews", label: "Reviews", desc: "Moderate customer reviews" },
   { href: "/admin/coupons", label: "Coupons", desc: "Offers & discounts" },
-  { href: "/admin/categories", label: "Occasions (types)", desc: "Clothing types — Jackets, Jeans…" },
-  { href: "/admin/occasions", label: "Occasions (festivals)", desc: "Festivals & events — group products" },
+  { href: "/admin/occasions", label: "Occasions", desc: "Festivals & events — group products" },
 ];
 
 export const metadata = {

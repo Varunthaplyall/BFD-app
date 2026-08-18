@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session-callbacks.js";
 import { listAdminProducts } from "@/lib/admin/products.js";
-import { getCategories } from "@/lib/catalog/categories.js";
+import { getOccasions } from "@/lib/catalog/categories.js";
 import { formatINR } from "@/lib/format.js";
 import ProductTable from "./_components/ProductTable.js";
 
@@ -12,9 +12,9 @@ export default async function AdminProductsPage() {
   const session = await requireAdmin();
   if (!session) return null;
 
-  const [result, categories] = await Promise.all([
+  const [result, occasions] = await Promise.all([
     listAdminProducts({ page: 1, pageSize: 100 }),
-    getCategories(),
+    getOccasions(),
   ]);
 
   return (
@@ -25,7 +25,7 @@ export default async function AdminProductsPage() {
           New product
         </Link>
       </div>
-      <ProductTable products={result.items} categories={categories} />
+      <ProductTable products={result.items} occasions={occasions} />
     </div>
   );
 }

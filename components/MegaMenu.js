@@ -42,9 +42,6 @@ export default function MegaMenu({ categories = [], occasions = [], characters =
   // whichever identifier is present.
   const occasionLinks = occasions.map((o) => ({ ...o, qs: `occasion=${o.slug ?? o.value}` }));
   const characterLinks = characters.map((c) => ({ ...c, qs: `characterType=${c.slug ?? c.value}` }));
-  const categoryLinks = categories
-    .filter((c) => c.kind === "category")
-    .map((c) => ({ ...c, qs: `category=${c.slug}` }));
 
   return (
     <div className="relative" ref={ref} onMouseLeave={() => setOpen(false)}>
@@ -62,7 +59,6 @@ export default function MegaMenu({ categories = [], occasions = [], characters =
         <div className="absolute left-0 top-full z-40 mt-2 grid w-[min(92vw,46rem)] grid-cols-2 gap-x-6 gap-y-4 rounded-2xl border border-black/10 bg-paper p-5 shadow-xl dark:border-white/15 sm:grid-cols-4">
           <Column heading="Occasion" links={occasionLinks} />
           <Column heading="Character" links={characterLinks} />
-          <Column heading="Occasion" links={categoryLinks} />
           <div className="min-w-[9rem]">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">More</p>
             <ul className="space-y-1.5">

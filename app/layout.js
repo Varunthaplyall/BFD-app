@@ -8,7 +8,6 @@ import MobileNav from "@/components/MobileNav.js";
 import RazorpayScript from "@/components/RazorpayScript.js";
 import { auth } from "@/auth.js";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site.js";
-import { getCategories } from "@/lib/catalog/categories.js";
 import { OCCASIONS, CHARACTER_TYPES } from "@/lib/catalog/constants.js";
 
 // Body — humanist grotesque chosen for clean rendering on budget Android devices
@@ -58,14 +57,12 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   const session = await auth();
-  const categories = await getCategories();
   const occasions = OCCASIONS.map((o) => ({ ...o }));
   const characters = CHARACTER_TYPES.map((c) => ({ ...c }));
-  // Search autosuggest list: occasions + characters + a few occasion (clothing-type) names.
+  // Search autosuggest list: occasions + characters.
   const searchSuggestions = [
     ...occasions.map((o) => ({ label: o.name, kind: "Occasion" })),
     ...characters.map((c) => ({ label: c.label, kind: "Character" })),
-    ...categories.filter((c) => c.kind === "category").map((c) => ({ label: c.name, kind: "Occasion" })),
   ];
 
   return (
@@ -78,14 +75,13 @@ export default async function RootLayout({ children }) {
           <ToastProvider>
             <Header
               session={session}
-              categories={categories}
               occasions={occasions}
               characters={characters}
               searchSuggestions={searchSuggestions}
             />
             <main className="flex-1 pb-16 sm:pb-0">{children}</main>
             <Footer />
-            <MobileNav categories={categories} occasions={occasions} characters={characters} />
+            <MobileNav occasions={occasions} characters={characters} />
             <RazorpayScript />
           </ToastProvider>
         </CartProvider>

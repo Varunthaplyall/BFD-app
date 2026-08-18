@@ -31,7 +31,6 @@ export default async function ProductDetailPage({ params }) {
   if (!product) notFound();
 
   const categories = await getCategories();
-  const category = categories.find((c) => c.slug === product.category);
   const included = product.includedItems || [];
 
   return (
@@ -39,10 +38,21 @@ export default async function ProductDetailPage({ params }) {
       <ProductGallery images={product.images} name={product.name} />
 
       <div>
-        {category && (
-          <Link href={`/products?category=${category.slug}`} className="text-sm text-zinc-500 hover:underline">
-            {category.name}
-          </Link>
+        {product.occasion?.length > 0 && (
+          <div className="mb-1 flex flex-wrap gap-2">
+            {product.occasion.map((slug) => {
+              const o = categories.find((c) => c.kind === "occasion" && c.slug === slug);
+              return (
+                <Link
+                  key={slug}
+                  href={`/occasion/${slug}`}
+                  className="text-sm text-zinc-500 hover:underline"
+                >
+                  {o?.name ?? slug}
+                </Link>
+              );
+            })}
+          </div>
         )}
         <h1 className="mt-1 font-display text-3xl">{product.name}</h1>
         <div className="mt-2 flex items-center gap-3">

@@ -38,7 +38,6 @@ export default function FilterSidebar({ facets, current }) {
   };
 
   const hasFilters =
-    current.category ||
     current.size ||
     current.color ||
     current.mode ||
@@ -56,12 +55,6 @@ export default function FilterSidebar({ facets, current }) {
         options={facets.modes || []}
         selected={current.mode}
         onPick={(v) => apply({ mode: v })}
-      />
-      <FacetGroup
-        title="Occasion"
-        options={facets.categories || []}
-        selected={current.category}
-        onPick={(v) => apply({ category: v })}
       />
       <FacetGroup
         title="Occasion"
@@ -104,7 +97,7 @@ export default function FilterSidebar({ facets, current }) {
           type="button"
           onClick={() =>
             apply({
-              category: null, size: null, color: null, mode: null, occasion: null,
+              size: null, color: null, mode: null, occasion: null,
               characterType: null, gender: null, ageGroup: null, minPrice: null, maxPrice: null,
             })
           }

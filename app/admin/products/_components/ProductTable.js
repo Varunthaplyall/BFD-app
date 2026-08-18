@@ -7,8 +7,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { formatINR } from "@/lib/format.js";
 
-export default function ProductTable({ products, categories }) {
-  const categoryName = new Map((categories || []).map((c) => [c.slug, c.name]));
+export default function ProductTable({ products, occasions = [] }) {
+  const occasionName = new Map((occasions || []).map((o) => [o.slug, o.name]));
   const router = useRouter();
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState("");
@@ -74,7 +74,11 @@ export default function ProductTable({ products, categories }) {
                   <Link href={`/admin/products/${p.id}`} className="font-medium hover:underline">{p.name}</Link>
                   <span className="block text-xs text-zinc-400">/{p.slug}</span>
                 </td>
-                <td className="px-4 py-3">{categoryName.get(p.category) ?? "—"}</td>
+                <td className="px-4 py-3">
+                  {p.occasion?.length
+                    ? p.occasion.map((slug) => occasionName.get(slug) || slug).join(", ")
+                    : "—"}
+                </td>
                 <td className="px-4 py-3">{formatINR(p.price)}</td>
                 <td className="px-4 py-3">
                   <span className={`inline-block rounded-full px-2 py-0.5 text-xs ${p.isActive ? "bg-green-100 text-green-800" : "bg-zinc-100 text-zinc-600"}`}>

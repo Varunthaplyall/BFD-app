@@ -20,7 +20,6 @@ export default function ProductForm({ product, categories, occasions = [] }) {
   const [description, setDescription] = useState(product?.description ?? "");
   const [price, setPrice] = useState(product?.price ?? "");
   const [compareAtPrice, setCompareAtPrice] = useState(product?.compareAtPrice ?? "");
-  const [category, setCategory] = useState(product?.category ?? (categories[0]?.id ?? ""));
   const [occasion, setOccasion] = useState(product?.occasion ?? []);
   const [variants, setVariants] = useState(
     product?.variants?.length ? product.variants.map((v) => ({ size: v.size, color: v.color, stock: v.stock })) : [emptyVariant()]
@@ -61,7 +60,6 @@ export default function ProductForm({ product, categories, occasions = [] }) {
       description,
       price,
       compareAtPrice,
-      category,
       variants: variants.map((v) => ({ ...v, stock: Number(v.stock) })),
       images,
       occasion,
@@ -106,15 +104,6 @@ export default function ProductForm({ product, categories, occasions = [] }) {
       <div className="grid grid-cols-2 gap-4">
         <Field label="Price (INR)" type="number" min="0" value={price} onChange={setPrice} required />
         <Field label="Compare-at price (optional)" type="number" min="0" value={compareAtPrice} onChange={setCompareAtPrice} />
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium">Occasion</label>
-        <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full rounded border border-black/20 p-2 text-sm dark:border-white/25">
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>{c.name}</option>
-          ))}
-        </select>
       </div>
 
       <div className="flex flex-col gap-2">
