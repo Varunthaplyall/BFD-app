@@ -10,13 +10,13 @@ import Link from "next/link";
 function Column({ heading, links }) {
   if (!links?.length) return null;
   return (
-    <div className="min-w-[10rem]">
+    <div className="min-w-[9rem]">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">{heading}</p>
-      <ul className="space-y-1">
+      <ul className="space-y-1.5">
         {links.map((l) => (
-          <li key={l.slug}>
-            <Link href={`/products?${l.qs}`} className="text-sm hover:underline">
-              {l.name}
+          <li key={l.slug ?? l.value}>
+            <Link href={`/products?${l.qs}`} className="text-sm text-zinc-700 hover:text-brand hover:underline dark:text-zinc-300">
+              {l.name ?? l.label}
             </Link>
           </li>
         ))}
@@ -37,8 +37,11 @@ export default function MegaMenu({ categories = [], occasions = [], characters =
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  const occasionLinks = occasions.map((o) => ({ ...o, qs: `occasion=${o.slug}` }));
-  const characterLinks = characters.map((c) => ({ ...c, qs: `characterType=${c.slug}` }));
+  // MegaMenu is shape-agnostic: accepts either { slug, name } (lib/site.js) or
+  // { value, label } (lib/catalog/constants.js). Builds the query string from
+  // whichever identifier is present.
+  const occasionLinks = occasions.map((o) => ({ ...o, qs: `occasion=${o.slug ?? o.value}` }));
+  const characterLinks = characters.map((c) => ({ ...c, qs: `characterType=${c.slug ?? c.value}` }));
   const categoryLinks = categories
     .filter((c) => c.kind === "category")
     .map((c) => ({ ...c, qs: `category=${c.slug}` }));
@@ -56,21 +59,21 @@ export default function MegaMenu({ categories = [], occasions = [], characters =
         Browse
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-2 grid grid-cols-2 gap-6 rounded-2xl border border-black/10 bg-paper p-5 shadow-xl dark:border-white/15 sm:grid-cols-4">
+        <div className="absolute left-0 top-full z-40 mt-2 grid w-[min(92vw,46rem)] grid-cols-2 gap-x-6 gap-y-4 rounded-2xl border border-black/10 bg-paper p-5 shadow-xl dark:border-white/15 sm:grid-cols-4">
           <Column heading="Occasion" links={occasionLinks} />
           <Column heading="Character" links={characterLinks} />
           <Column heading="Category" links={categoryLinks} />
-          <div className="min-w-[10rem]">
+          <div className="min-w-[9rem]">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500">More</p>
-            <ul className="space-y-1">
+            <ul className="space-y-1.5">
               <li>
-                <Link href="/products" className="text-sm hover:underline">All costumes</Link>
+                <Link href="/products" className="text-sm text-zinc-700 hover:text-brand hover:underline dark:text-zinc-300">All costumes</Link>
               </li>
               <li>
-                <Link href={customHref} className="text-sm hover:underline">Custom-made</Link>
+                <Link href={customHref} className="text-sm text-zinc-700 hover:text-brand hover:underline dark:text-zinc-300">Custom-made</Link>
               </li>
               <li>
-                <Link href="/products?mode=rental" className="text-sm hover:underline">Rentals</Link>
+                <Link href="/products?mode=rental" className="text-sm text-zinc-700 hover:text-brand hover:underline dark:text-zinc-300">Rentals</Link>
               </li>
             </ul>
           </div>

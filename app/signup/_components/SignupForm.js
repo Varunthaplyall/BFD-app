@@ -54,58 +54,76 @@ export default function SignupForm() {
     }
   }
 
+  const inputClass =
+    "rounded-xl border border-black/15 bg-white px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/30 dark:border-white/20 dark:bg-white/5";
+
   return (
-    // noValidate: the browser's native email/password validation would block
-    // submission before our inline validation can show consistent errors.
+    // noValidate: the browser's native validation would block submission before
+    // our inline validation can show consistent errors.
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="mx-auto flex max-w-sm flex-col gap-4"
+      className="w-full max-w-md rounded-3xl border border-black/10 bg-paper p-8 shadow-xl dark:border-white/15 sm:p-10"
     >
-      <h1 className="text-2xl font-semibold">Create your account</h1>
-      <label className="flex flex-col gap-1">
-        Name
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="border border-black/20 px-3 py-2"
-          autoComplete="name"
-        />
-      </label>
-      {fieldErrors.name && <p className="text-sm text-red-600">{fieldErrors.name}</p>}
-      <label className="flex flex-col gap-1">
-        Email
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="border border-black/20 px-3 py-2"
-          autoComplete="email"
-        />
-      </label>
-      {fieldErrors.email && <p className="text-sm text-red-600">{fieldErrors.email}</p>}
-      <label className="flex flex-col gap-1">
-        Password
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="border border-black/20 px-3 py-2"
-          autoComplete="new-password"
-        />
-      </label>
-      {fieldErrors.password && <p className="text-sm text-red-600">{fieldErrors.password}</p>}
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      <h1 className="font-display text-3xl">Create your account</h1>
+      <p className="mt-1 text-sm text-zinc-500">Join to save costumes and track your rentals.</p>
+
+      <div className="mt-6 flex flex-col gap-4">
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium">Name</span>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputClass}
+            autoComplete="name"
+          />
+          {fieldErrors.name && <span className="text-sm text-red-600 dark:text-red-400">{fieldErrors.name}</span>}
+        </label>
+
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium">Email</span>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+            autoComplete="email"
+          />
+          {fieldErrors.email && <span className="text-sm text-red-600 dark:text-red-400">{fieldErrors.email}</span>}
+        </label>
+
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium">Password</span>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={inputClass}
+            autoComplete="new-password"
+          />
+          {fieldErrors.password && <span className="text-sm text-red-600 dark:text-red-400">{fieldErrors.password}</span>}
+        </label>
+      </div>
+
+      {error && (
+        <p role="alert" className="mt-4 text-sm text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
+
       <button
         type="submit"
         disabled={pending}
-        className="bg-black px-4 py-2 text-white disabled:opacity-50"
+        className="mt-6 w-full rounded-full bg-brand px-4 py-3 text-sm font-semibold text-brand-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         Create account
       </button>
-      <p className="text-sm">
+
+      <p className="mt-5 text-center text-sm text-zinc-500">
         Already have an account?{" "}
-        <Link href="/login" className="underline">Log in</Link>
+        <Link href="/login" className="font-medium text-brand hover:underline">
+          Log in
+        </Link>
       </p>
     </form>
   );
