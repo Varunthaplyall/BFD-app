@@ -3,8 +3,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatINR } from "@/lib/format.js";
 
-export default function OrderList({ orders, statusOptions, formatINR }) {
+export default function OrderList({ orders, statusOptions }) {
   const router = useRouter();
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState("");

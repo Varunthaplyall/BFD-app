@@ -17,8 +17,6 @@ export default async function AdminProductsPage() {
     getCategories(),
   ]);
 
-  const categoryById = new Map(categories.map((c) => [c.slug, c.name]));
-
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
@@ -27,7 +25,7 @@ export default async function AdminProductsPage() {
           New product
         </Link>
       </div>
-      <ProductTable products={result.items} categoryName={(slug) => categoryById.get(slug) || slug} />
+      <ProductTable products={result.items} categories={categories} />
     </div>
   );
 }

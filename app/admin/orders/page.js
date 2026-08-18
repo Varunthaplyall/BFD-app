@@ -1,7 +1,6 @@
 // app/admin/orders/page.js — order management
 import { requireAdmin } from "@/lib/auth/session-callbacks.js";
 import { listOrders } from "@/lib/admin/orders.js";
-import { formatINR } from "@/lib/format.js";
 import OrderList from "./_components/OrderList.js";
 
 export const metadata = { title: "Admin orders" };
@@ -16,7 +15,7 @@ export default async function AdminOrdersPage() {
   return (
     <div>
       <h1 className="mb-6 text-2xl font-semibold">Orders</h1>
-      <OrderList orders={result.items} statusOptions={STATUS_OPTIONS} formatINR={formatINR} />
+      <OrderList orders={result.items} statusOptions={STATUS_OPTIONS} />
     </div>
   );
 }
