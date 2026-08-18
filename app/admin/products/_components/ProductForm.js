@@ -109,7 +109,7 @@ export default function ProductForm({ product, categories, occasions = [] }) {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium">Category</label>
+        <label className="text-sm font-medium">Occasion</label>
         <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full rounded border border-black/20 p-2 text-sm dark:border-white/25">
           {categories.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>

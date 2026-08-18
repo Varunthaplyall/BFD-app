@@ -38,7 +38,7 @@ function BrowseDrawer({ categories, occasions, characters, open, onClose }) {
       <div className="grid grid-cols-2 gap-6 pb-6">
         {col("Occasion", occasions.map((o) => ({ name: o.name, href: `/occasion/${o.slug}` })))}
         {col("Character", characters.map((c) => ({ name: c.name, href: `/products?characterType=${c.slug}` })))}
-        {col("Category", categories.filter((c) => c.kind === "category").map((c) => ({ name: c.name, href: `/products?category=${c.slug}` })))}
+        {col("Occasion", categories.filter((c) => c.kind === "category").map((c) => ({ name: c.name, href: `/products?category=${c.slug}` })))}
         {col("More", [
           { name: "All costumes", href: "/products" },
           { name: "Rentals", href: "/products?mode=rental" },

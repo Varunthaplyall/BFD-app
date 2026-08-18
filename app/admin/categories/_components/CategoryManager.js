@@ -50,7 +50,7 @@ export default function CategoryManager({ categories }) {
   }
 
   async function remove(cat) {
-    if (!confirm(`Delete category "${cat.name}"? It must have no products.`)) return;
+    if (!confirm(`Delete occasion "${cat.name}"? It must have no products.`)) return;
     setError("");
     try {
       const res = await fetch(`/api/admin/categories/${cat.id}`, { method: "DELETE" });
@@ -68,7 +68,7 @@ export default function CategoryManager({ categories }) {
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <div>
-        <h2 className="mb-3 text-lg font-semibold">{editing ? "Edit category" : "Add category"}</h2>
+        <h2 className="mb-3 text-lg font-semibold">{editing ? "Edit occasion" : "Add occasion"}</h2>
         <form onSubmit={submit} className="space-y-3">
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
           <div className="flex flex-col gap-1">
@@ -93,9 +93,9 @@ export default function CategoryManager({ categories }) {
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Existing categories</h2>
+        <h2 className="mb-3 text-lg font-semibold">Existing occasions</h2>
         {categories.length === 0 ? (
-          <p className="text-sm text-zinc-500">No categories yet.</p>
+          <p className="text-sm text-zinc-500">No occasions yet.</p>
         ) : (
           <ul className="divide-y divide-black/10 rounded-lg border border-black/10 dark:divide-white/10 dark:border-white/15">
             {categories.map((c) => (

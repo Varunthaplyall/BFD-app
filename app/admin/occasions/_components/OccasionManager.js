@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 // Mirrors CategoryManager but posts kind:"occasion" so occasions live in the same
-// Category collection as clothing categories (design-build plan §4.1).
+// Category collection as clothing-type occasions (design-build plan §4.1).
 export default function OccasionManager({ occasions }) {
   const router = useRouter();
   const [name, setName] = useState("");

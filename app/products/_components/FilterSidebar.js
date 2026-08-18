@@ -58,7 +58,7 @@ export default function FilterSidebar({ facets, current }) {
         onPick={(v) => apply({ mode: v })}
       />
       <FacetGroup
-        title="Category"
+        title="Occasion"
         options={facets.categories || []}
         selected={current.category}
         onPick={(v) => apply({ category: v })}

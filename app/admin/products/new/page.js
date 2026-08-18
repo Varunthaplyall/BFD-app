@@ -10,7 +10,7 @@ export default async function NewProductPage() {
   if (!session) return null;
   const [categories, occasions] = await Promise.all([getCategories({ kind: "category" }), getOccasions()]);
   if (categories.length === 0) {
-    return <p className="text-sm text-zinc-500">Create a category first before adding products.</p>;
+    return <p className="text-sm text-zinc-500">Create an occasion (clothing type) first before adding products.</p>;
   }
   return (
     <div>

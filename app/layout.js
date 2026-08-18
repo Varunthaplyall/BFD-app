@@ -61,11 +61,11 @@ export default async function RootLayout({ children }) {
   const categories = await getCategories();
   const occasions = OCCASIONS.map((o) => ({ ...o }));
   const characters = CHARACTER_TYPES.map((c) => ({ ...c }));
-  // Search autosuggest list: occasions + characters + a few category names.
+  // Search autosuggest list: occasions + characters + a few occasion (clothing-type) names.
   const searchSuggestions = [
     ...occasions.map((o) => ({ label: o.name, kind: "Occasion" })),
     ...characters.map((c) => ({ label: c.label, kind: "Character" })),
-    ...categories.filter((c) => c.kind === "category").map((c) => ({ label: c.name, kind: "Category" })),
+    ...categories.filter((c) => c.kind === "category").map((c) => ({ label: c.name, kind: "Occasion" })),
   ];
 
   return (
