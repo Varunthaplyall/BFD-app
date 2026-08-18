@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getFeaturedProducts } from "@/lib/catalog/products.js";
-import { getCategories } from "@/lib/catalog/categories.js";
 import { OCCASIONS, SITE_NAME, SITE_TAGLINE } from "@/lib/site.js";
 import ProductGrid from "@/components/ProductGrid.js";
 import { MaskIcon, CalendarRibbonIcon, PriceTagIcon } from "@/components/icons.js";
@@ -18,8 +17,20 @@ const RENTAL_STEPS = [
 ];
 
 export default async function Home() {
-  const [featured, categories] = await Promise.all([getFeaturedProducts(8), getCategories()]);
-  const categoryLinks = categories.filter((c) => c.kind === "category");
+  const featured = await getFeaturedProducts(8);
+
+  // Broad "shop by category" buckets. Occasions like Navratri + Diwali are grouped
+  // under a single "Festivals" bucket (Diwali is not its own tile); life occasions
+  // such as School Functions and Birthday Parties stand alone. Each link points at the
+  // existing PLP occasion filter, so nothing 404s.
+  const bySlug = Object.fromEntries(OCCASIONS.map((o) => [o.slug, o]));
+  const BROAD_CATEGORIES = [
+    { name: "Festivals", members: [bySlug.navratri, bySlug.diwali] },
+    bySlug["school-function"],
+    bySlug.birthday,
+    bySlug.halloween,
+    bySlug["themed-party"],
+  ].filter(Boolean);
 
   return (
     <div>
@@ -86,18 +97,39 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. Shop by category */}
+      {/* 4. Shop by broader category — festivals + life occasions as broad buckets */}
       <section className="mx-auto max-w-6xl px-4 pb-10">
         <h2 className="mb-6 font-display text-2xl">Shop by category</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {categoryLinks.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/products?category=${c.slug}`}
-              className="rounded-lg border border-black/10 p-6 text-center text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {BROAD_CATEGORIES.map((b) => (
+            <div
+              key={b.name}
+              className="rounded-lg border border-black/10 p-6 dark:border-white/15"
             >
-              {c.name}
-            </Link>
+              {b.members ? (
+                <>
+                  <p className="font-semibold">{b.name}</p>
+                  <div className="mt-2 flex flex-col gap-1">
+                    {b.members.map((m) => (
+                      <Link
+                        key={m.slug}
+                        href={`/products?occasion=${m.slug}`}
+                        className="text-sm text-zinc-500 hover:underline dark:text-zinc-400"
+                      >
+                        {m.name}
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <Link
+                  href={`/products?occasion=${b.slug}`}
+                  className="text-sm font-medium hover:underline"
+                >
+                  {b.name}
+                </Link>
+              )}
+            </div>
           ))}
         </div>
       </section>

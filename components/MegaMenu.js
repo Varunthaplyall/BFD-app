@@ -53,7 +53,7 @@ export default function MegaMenu({ categories = [], occasions = [], characters =
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={() => setOpen(true)}
       >
-        Shop ▾
+        Browse
       </button>
       {open && (
         <div className="absolute left-0 top-full z-40 mt-2 grid grid-cols-2 gap-6 rounded-2xl border border-black/10 bg-paper p-5 shadow-xl dark:border-white/15 sm:grid-cols-4">
