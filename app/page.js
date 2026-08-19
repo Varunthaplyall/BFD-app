@@ -20,13 +20,16 @@ function hasRealImage(p) {
   return Boolean(img) && !img.includes("/placeholders/") && !img.startsWith("/uploads/");
 }
 
-// Hero collage — four real costume types so the very first impression says
-// "this is a costume shop". Subtle confetti accents, no heavy decoration.
+// Hero collage — a tidy "wall of happy costumes" so the first impression says
+// "this is a costume shop". Every tile shares ONE aspect ratio (portrait) and
+// the grid is a clean rectangle (no col-span width mismatch, no jagged edge).
+// A colourful mat behind the grid adds the cheerful warmth the photos lack.
 const HERO_PIECES = [
-  { src: "/images/little-krishna-costume.png", alt: "Little Krishna costume", cls: "col-span-2 row-span-2", deco: "text-coral" },
-  { src: "/images/princess-gown.png", alt: "Princess gown costume", cls: "" },
+  { src: "/images/little-krishna-costume.png", alt: "Little Krishna costume", cls: "row-span-2", ring: true, badge: "Janmashtami fav ♥" },
   { src: "/images/spider-man-costume.png", alt: "Spider-Man superhero costume", cls: "" },
-  { src: "/images/radha-costume.png", alt: "Radha traditional costume", cls: "col-span-2" },
+  { src: "/images/princess-gown.png", alt: "Princess gown costume", cls: "" },
+  { src: "/images/radha-costume.png", alt: "Radha traditional costume", cls: "col-start-1 row-start-3" },
+  { src: "/images/maharaja-costume.png", alt: "Maharaja royal costume", cls: "col-start-2 row-start-3" },
 ];
 
 const RENTAL_STEPS = [
@@ -56,6 +59,8 @@ function HeroDecorations() {
       </svg>
       <span className="hero-deco left-1/4 bottom-3 h-2.5 w-2.5 rounded-full bg-pink/70" aria-hidden />
       <span className="hero-deco right-1/4 top-3 h-2.5 w-2.5 rounded-full bg-sunshine" aria-hidden />
+      <span className="hero-deco right-10 bottom-6 h-3 w-3 rounded-full bg-mint/80" aria-hidden />
+      <span className="hero-deco left-10 top-1/3 h-2 w-2 rounded-full bg-coral/80" aria-hidden />
     </>
   );
 }
@@ -72,33 +77,51 @@ export default async function Home() {
         <HeroDecorations />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-2">
           <div className="relative z-10 text-center lg:text-left">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-coral/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-coral">
+              🎉 Rent · Buy · Custom-made
+            </span>
             <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl lg:text-6xl">
               Costumes for every big moment.
             </h1>
-            <p className="mx-auto mt-4 max-w-md text-base text-ink/70 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-4 max-w-md text-base text-ink/80 sm:text-lg lg:mx-0">
               From school functions to birthdays, festivals and parties. Rent, buy, or get a costume made just for you.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/products" className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
                 Shop costumes
               </Link>
-              <Link href="/custom-request" className="rounded-full border border-coral/50 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-coral/5">
+              <Link href="/custom-request" className="rounded-full border-2 border-coral bg-white px-6 py-3 text-sm font-semibold text-coral transition hover:bg-coral hover:text-white">
                 Custom costume
               </Link>
             </div>
           </div>
 
-          {/* Right: costume collage */}
+          {/* Right: cheerful costume "wall" — clean bento grid, one aspect ratio */}
           <div className="relative z-10">
-            <div className="grid auto-rows-[8.5rem] grid-cols-3 gap-3 sm:gap-4">
-              {HERO_PIECES.map((p) => (
-                <div
-                  key={p.src}
-                  className={`relative overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm ${p.cls}`}
-                >
-                  <Image src={p.src} alt={p.alt} fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover" />
-                </div>
-              ))}
+            {/* Colourful mat — injects warmth the photos lack. Compact landscape
+                aspect (4:3) keeps the hero from getting too tall while the
+                absolutely positioned <Image fill> tiles stay consistently cropped. */}
+            <div className="relative aspect-[4/3] rounded-[2rem] bg-gradient-to-br from-sunshine/40 via-coral/20 to-sky/30 p-2 shadow-xl sm:p-3">
+              <div className="grid h-full grid-cols-2 grid-rows-3 gap-2">
+                {HERO_PIECES.map((p) => (
+                  <div
+                    key={p.src}
+                    className={`group relative overflow-hidden rounded-2xl border border-white/70 bg-white shadow-sm ${p.cls}`}
+                  >
+                    <div className="absolute inset-0">
+                      <Image src={p.src} alt={p.alt} fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover transition duration-300 group-hover:scale-105" />
+                    </div>
+                    {p.ring && (
+                      <span className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-coral/70" aria-hidden />
+                    )}
+                    {p.badge && (
+                      <span className="absolute left-2 top-2 rounded-full bg-coral px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                        {p.badge}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
