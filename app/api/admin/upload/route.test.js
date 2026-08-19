@@ -13,6 +13,10 @@ const adminGate = { user: { id: "a1", role: "admin" }, response: null };
 const forbidden = { user: null, response: Response.json({ message: "Forbidden" }, { status: 403 }) };
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 
+// Local-disk fallback URLs look like /uploads/<uuid>.<ext>; Cloudinary URLs
+// look like https://res.cloudinary.com/.../image/upload/...
+const URL_RE = /^(\/uploads\/[0-9a-f-]+\.[a-z0-9]+|https:\/\/res\.cloudinary\.com\/.+)$/;
+
 function fileRequest(files) {
   const fd = new FormData();
   for (const f of files) fd.append("files", f);
@@ -44,8 +48,11 @@ describe("POST /api/admin/upload", () => {
     const data = await res.json();
     expect(data.ok).toBe(true);
     expect(data.urls).toHaveLength(1);
-    expect(data.urls[0]).toMatch(/^\/uploads\/[0-9a-f-]+\.png$/);
+    expect(data.urls[0]).toMatch(URL_RE);
 
-    await rm(path.join(UPLOAD_DIR, path.basename(data.urls[0])), { force: true });
+    // Best-effort cleanup of the local fallback file (no-op on Cloudinary path).
+    if (data.urls[0].startsWith("/uploads/")) {
+      await rm(path.join(UPLOAD_DIR, path.basename(data.urls[0])), { force: true });
+    }
   });
 });
