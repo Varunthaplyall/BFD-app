@@ -7,6 +7,7 @@ import { getOccasions } from "@/lib/catalog/categories.js";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site.js";
 import ProductGrid from "@/components/ProductGrid.js";
 import OccasionStrip from "@/components/OccasionStrip.js";
+import MascotBear from "@/components/MascotBear.js";
 import { MaskIcon, CalendarRibbonIcon, PriceTagIcon } from "@/components/icons.js";
 
 export const metadata = { title: "Home" };
@@ -251,6 +252,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* Friendly waving mascot — fixed bottom-right, ignores page flow */}
+      <MascotBear />
     </div>
   );
 }
