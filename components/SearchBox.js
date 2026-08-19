@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 // against product name / characterType / occasion. Suggestions come from a lightweight
 // client-side list passed in (the catalog facets) to avoid a dedicated endpoint;
 // selecting a suggestion navigates to /search?q=... (or a filtered PLP).
-export default function SearchBox({ suggestions = [], placeholder = "Search costumes, characters…" }) {
+export default function SearchBox({ suggestions = [], placeholder = "Search costumes..." }) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [show, setShow] = useState(false);
