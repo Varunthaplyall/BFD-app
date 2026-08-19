@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
+/* Force `dark:` to be class-based (only matches `.dark`) instead of the default
+   prefers-color-scheme media query. The brand is a deliberate light/cream theme,
+   so we never add `.dark` to <html> — this makes every `dark:` utility inert and
+   prevents an OS dark-mode setting from breaking legibility on the cream canvas. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ===========================================================================
-   Balaji Fancy Dress — design tokens (Phase 17, design-build plan §3)
+   Balaji Fancy Dress — cheerful brand tokens (UI redesign)
    Tailwind v4: tokens declared in @theme are exposed as utilities
    (e.g. --color-ink -> bg-ink, text-ink; --color-brand already existed).
+   The site is intentionally light-only (premium ecommerce convention): a warm
+   cream canvas with coral/sky/mint/yellow/pink accents used as accents, not
+   full-bleed color. Token NAMES are preserved so component code and the Button
+   tests (bg-brand / bg-marigold / bg-stage-green) keep working after the rebrand.
    =========================================================================== */
 @theme inline {
   /* Neutrals */
@@ -12,9 +22,14 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
 
-  /* Brand anchor + accents */
+  /* Brand anchor + accents (new cheerful palette) */
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-coral: var(--coral);
+  --color-sky: var(--sky);
+  --color-sunshine: var(--sunshine);
+  --color-mint: var(--mint);
+  --color-pink: var(--pink);
   --color-marigold: var(--marigold);
   --color-stage-green: var(--stage-green);
   --color-confetti: var(--confetti);
@@ -26,33 +41,33 @@
 }
 
 :root {
-  /* Surface + ink */
-  --background: #faf8f4;      /* Paper — barely-warm off-white, not cream */
-  --paper: #faf8f4;
-  --foreground: #17151c;      /* Curtain — warm near-black, never pure #000 */
-  --ink: #17151c;
+  /* Surface + ink — warm cream canvas, dark navy text (never pure black) */
+  --background: #fff9f0;      /* Warm Cream — primary canvas */
+  --paper: #ffffff;          /* Cards — clean white on the cream */
+  --foreground: #243047;     /* Dark Navy — main text, warm and trustworthy */
+  --ink: #243047;
 
-  /* Brand anchor (Phase 16) */
-  --brand: #6d28d9;           /* Velvet */
+  /* Brand anchor — cheerful coral/orange primary CTA (kept token name --brand) */
+  --brand: #ff6b4a;          /* Coral */
   --brand-foreground: #ffffff;
-  --radius: 0.75rem;
+  --radius: 0.85rem;
 
-  /* Accents (design-build plan §3.1) */
-  --marigold: #f2a81d;        /* Marigold — primary CTA, used sparingly */
-  --stage-green: #1b8a5a;     /* Stage Green — rental available / deposit refunded */
-  --confetti: #e24585;        /* Confetti — wishlist / limited, tertiary */
+  /* Accent palette — used sparingly as accents */
+  --coral: #ff6b4a;          /* Primary CTA */
+  --sky: #4db6e8;            /* Sky Blue */
+  --sunshine: #ffd166;       /* Sunshine Yellow */
+  --mint: #52c7a3;           /* Mint Green */
+  --pink: #ec6fa9;           /* Soft Pink */
+  --marigold: #ff6b4a;       /* Repointed to coral so the `cta` Button variant reads coral */
+  --stage-green: #52c7a3;    /* Repointed to mint so the `rent` Button variant reads mint */
+  --confetti: #ec6fa9;       /* Repointed to soft pink (Badge/tests) */
 }
 
+/* The brand is a warm light theme; force a light canvas regardless of OS setting
+   so the cheerful cream/sky/mint palette always reads as designed. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0d0b12;    /* warm-tinted near-black in dark mode */
-    --paper: #141118;         /* slightly lifted surface for cards */
-    --foreground: #f3f0ea;
-    --ink: #f3f0ea;
-    --brand: #a78bfa;         /* lighter Velvet for dark contrast */
-    --marigold: #f4b440;      /* brightened for dark contrast */
-    --stage-green: #34c07e;
-    --confetti: #f06aa0;
+    color-scheme: light;
   }
 }
 
@@ -68,6 +83,53 @@ body {
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+
+/* ===========================================================================
+   Cheerful brand helpers (light-only). Centralized so the "Tailwind utilities
+   only" convention is respected and the look stays consistent across pages.
+   =========================================================================== */
+@layer components {
+  /* Hero — soft warm cream wash (no harsh gradient), with a faint sunburst glow
+     that reads as light and welcoming rather than a colored banner. */
+  .hero-gradient {
+    background:
+      radial-gradient(120% 100% at 50% -10%, #fff4e3 0%, rgba(255, 244, 227, 0) 55%),
+      var(--background);
+  }
+
+  /* Playful hero decorations (stars, circles, confetti, blobs). Subtle by
+     default; pointer-events disabled so they never block clicks. */
+  .hero-deco {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.9;
+  }
+
+  /* Per-card accent borders for the three home service cards. Each card gets a
+     soft colored top accent so the white cards read as "Buy / Rent / Custom"
+     without becoming busy. Tokens keep contrast high on the cream canvas. */
+  .card-accent-coral {
+    border-color: rgba(255, 107, 74, 0.22);
+    box-shadow: 0 10px 30px -18px rgba(255, 107, 74, 0.45);
+  }
+  .card-accent-sky {
+    border-color: rgba(77, 182, 232, 0.30);
+    box-shadow: 0 10px 30px -18px rgba(77, 182, 232, 0.40);
+  }
+  .card-accent-mint {
+    border-color: rgba(82, 199, 163, 0.30);
+    box-shadow: 0 10px 30px -18px rgba(82, 199, 163, 0.40);
+  }
+  .card-accent-sunshine {
+    border-color: rgba(255, 209, 102, 0.55);
+    box-shadow: 0 10px 30px -18px rgba(255, 209, 102, 0.55);
+  }
+  .card-accent-pink {
+    border-color: rgba(236, 111, 169, 0.30);
+    box-shadow: 0 10px 30px -18px rgba(236, 111, 169, 0.40);
+  }
 }
 
 /* ===========================================================================

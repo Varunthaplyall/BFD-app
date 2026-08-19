@@ -108,7 +108,7 @@ export default function ReviewsSection({ productId }) {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-full bg-black px-6 py-2 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black"
+          className="rounded-full bg-brand px-6 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {submitting ? "Submitting…" : "Submit review"}
         </button>

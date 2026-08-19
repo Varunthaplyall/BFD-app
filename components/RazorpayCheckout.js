@@ -58,7 +58,7 @@ export default function RazorpayCheckout({ orderId, total, onSuccess, onError })
       type="button"
       onClick={handlePay}
       disabled={pending}
-      className="mt-4 w-full rounded-full bg-black px-6 py-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black"
+      className="mt-4 w-full rounded-full bg-brand px-6 py-3 text-sm font-medium text-white disabled:opacity-50"
     >
       {pending ? "Starting payment..." : `Pay ${formatINR(total)}`}
     </button>

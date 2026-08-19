@@ -77,7 +77,7 @@ export default function AdminCoupons() {
           <span className="mb-1 block">Value</span>
           <input aria-label="Value" type="number" min="0" value={value} onChange={(e) => setValue(e.target.value)} className="rounded border border-black/20 px-2 py-1 text-sm dark:border-white/25" />
         </label>
-        <button type="submit" className="rounded-full bg-black px-5 py-2 text-sm font-medium text-white dark:bg-white dark:text-black">
+        <button type="submit" className="rounded-full bg-brand px-5 py-2 text-sm font-medium text-white">
           Create coupon
         </button>
         {error && <p className="text-sm text-red-600">{error}</p>}

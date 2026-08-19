@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 // app/admin/products/new/page.js
 import { requireAdmin } from "@/lib/auth/session-callbacks.js";
 import { getOccasions } from "@/lib/catalog/categories.js";

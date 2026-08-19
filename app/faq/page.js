@@ -17,7 +17,7 @@ export default function FaqPage() {
       <h1 className="text-3xl font-semibold">Frequently asked questions</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
         Can&apos;t find what you need?{" "}
-        <Link href="/custom-request" className="text-indigo-600 hover:underline dark:text-indigo-400">
+        <Link href="/custom-request" className="text-coral hover:underline">
           Request a custom costume
         </Link>{" "}
         or contact the store.

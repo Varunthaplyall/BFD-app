@@ -18,11 +18,11 @@ export default function OccasionStrip({ occasions, initial = 8 }) {
   return (
     <div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {visible.map((o) => (
+        {visible.map((o, i) => (
           <Link
-            key={o.slug}
+            key={o.slug || `occasion-${i}`}
             href={`/occasion/${o.slug}`}
-            className="group block overflow-hidden rounded-lg border border-black/10 transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
+            className="group block overflow-hidden rounded-2xl border border-ink/10 bg-paper transition-transform hover:-translate-y-0.5 hover:shadow-sm"
           >
             {o.image && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -30,12 +30,11 @@ export default function OccasionStrip({ occasions, initial = 8 }) {
                 src={o.image}
                 alt={o.name}
                 className="aspect-[4/3] w-full object-cover"
-                loading="lazy"
               />
             )}
             <div className="p-4">
-              <p className="font-semibold">{o.name}</p>
-              {o.description && <p className="mt-1 text-sm text-zinc-500">{o.description}</p>}
+              <p className="font-semibold text-ink">{o.name}</p>
+              {o.description && <p className="mt-1 text-sm text-ink/60">{o.description}</p>}
             </div>
           </Link>
         ))}

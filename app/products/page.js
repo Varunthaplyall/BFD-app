@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getProducts, getFilterFacets } from "@/lib/catalog/products.js";
 import { parseCatalogSearchParams } from "@/lib/catalog/params.js";
 import ProductGrid from "@/components/ProductGrid.js";

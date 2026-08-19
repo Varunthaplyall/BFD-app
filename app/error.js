@@ -10,7 +10,7 @@ export default function Error({ error, reset }) {
       </p>
       <button
         onClick={reset}
-        className="mt-6 rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
+        className="mt-6 rounded-full bg-brand px-6 py-3 text-sm font-medium text-white"
       >
         Try again
       </button>

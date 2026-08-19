@@ -16,7 +16,7 @@ export default function Pagination({ current, totalPages }) {
           href={hrefFor(page)}
           aria-current={page === current.page ? "page" : undefined}
           className={`rounded border px-3 py-1 text-sm ${
-            page === current.page ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black" : "border-black/15 dark:border-white/20"
+            page === current.page ? "border-brand bg-brand text-white" : "border-ink/15"
           }`}
         >
           {page}

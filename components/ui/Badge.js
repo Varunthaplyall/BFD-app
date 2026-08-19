@@ -6,7 +6,7 @@ const TONES = {
   neutral: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
   success: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
   warning: "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-200",
-  info: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200",
+  info: "bg-sky/10 text-sky",
   // Phase 17 accents
   brand: "bg-brand/15 text-brand dark:bg-brand/25",
   marigold: "bg-marigold/15 text-[#8a5a00] dark:bg-marigold/25 dark:text-marigold",

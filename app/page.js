@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import Image from "next/image";
 import { getFeaturedProducts } from "@/lib/catalog/products.js";
@@ -9,85 +11,222 @@ import { MaskIcon, CalendarRibbonIcon, PriceTagIcon } from "@/components/icons.j
 
 export const metadata = { title: "Home" };
 
-// 4-step "how rental works" — the one place a numbered sequence is legitimate
-// (design-build plan §5.5). Reused verbatim on the PDP rental tab.
-const RENTAL_STEPS = [
-  { n: 1, title: "Pick your dates", body: "Choose when you need the costume and when it goes back." },
-  { n: 2, title: "Reserve with a refundable deposit", body: "Pay a small deposit — it comes back when the costume does." },
-  { n: 3, title: "Wear it", body: "Pick up in store or get it delivered. Be the character." },
-  { n: 4, title: "Return it, deposit back", body: "Drop it back and your deposit is refunded." },
+// Utility: a product links to a real costume photo only if its first image is
+// not a placeholder/junk upload. Junk rows (clothing leftovers, the "Demo"
+// product with /uploads/*.png) are hidden from the storefront until they are
+// removed from the catalogue.
+function hasRealImage(p) {
+  const img = p.images?.[0];
+  return Boolean(img) && !img.includes("/placeholders/") && !img.startsWith("/uploads/");
+}
+
+// Hero collage — four real costume types so the very first impression says
+// "this is a costume shop". Subtle confetti accents, no heavy decoration.
+const HERO_PIECES = [
+  { src: "/images/little-krishna-costume.png", alt: "Little Krishna costume", cls: "col-span-2 row-span-2", deco: "text-coral" },
+  { src: "/images/princess-gown.png", alt: "Princess gown costume", cls: "" },
+  { src: "/images/spider-man-costume.png", alt: "Spider-Man superhero costume", cls: "" },
+  { src: "/images/radha-costume.png", alt: "Radha traditional costume", cls: "col-span-2" },
 ];
 
+const RENTAL_STEPS = [
+  { n: "01", title: "Pick your costume", body: "Choose the character you want." },
+  { n: "02", title: "Pick your dates", body: "Tell us when you need it." },
+  { n: "03", title: "Wear it", body: "Pick up in store or get it delivered." },
+  { n: "04", title: "Return it", body: "Return the costume and get your deposit back." },
+];
+
+const WHY = [
+  { icon: "🎭", title: "Huge variety", body: "Costumes for kids and adults." },
+  { icon: "✂️", title: "Custom-made", body: "We create costumes to your requirements." },
+  { icon: "🏪", title: "Local store", body: "Visit us and see the costumes in person." },
+  { icon: "🔄", title: "Easy rentals", body: "Simple rental process with a refundable deposit." },
+  { icon: "🇮🇳", title: "Made to order in India", body: "Costumes made with care." },
+];
+
+// Small playful hero decorations — subtle, non-interactive.
+function HeroDecorations() {
+  return (
+    <>
+      <svg className="hero-deco left-2 top-4 h-7 w-7 text-coral sm:left-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z" />
+      </svg>
+      <svg className="hero-deco right-3 top-10 hidden h-6 w-6 text-sky sm:block" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z" />
+      </svg>
+      <span className="hero-deco left-1/4 bottom-3 h-2.5 w-2.5 rounded-full bg-pink/70" aria-hidden />
+      <span className="hero-deco right-1/4 top-3 h-2.5 w-2.5 rounded-full bg-sunshine" aria-hidden />
+    </>
+  );
+}
+
 export default async function Home() {
-  const featured = await getFeaturedProducts(8);
-  const occasions = await getOccasions();
+  const allFeatured = await getFeaturedProducts(20);
+  const featured = allFeatured.filter(hasRealImage).slice(0, 8);
+  const occasions = (await getOccasions()).filter((o) => o.image);
 
   return (
-    <div>
-      {/* 1. Hero — "cast wall" of characters, not abstract shapes (§5.1) */}
-      <section className="border-b border-black/10 bg-[radial-gradient(circle_at_top,#f3e9ff,#faf8f4)] dark:border-white/15 dark:bg-[radial-gradient(circle_at_top,#241433,#0d0b12)]">
-        <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:py-20">
-          <p className="font-display text-5xl tracking-tight sm:text-7xl">{SITE_NAME}</p>
-          <p className="mx-auto mt-3 max-w-xl text-zinc-600 dark:text-zinc-400">{SITE_TAGLINE}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/products" className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-foreground hover:opacity-90">
-              Shop the catalog
-            </Link>
-            <Link href="/custom-request" className="rounded-full border border-ink/20 px-6 py-3 text-sm font-medium hover:bg-ink/5 dark:border-white/25">
-              Request a custom costume
-            </Link>
+    <div className="overflow-x-clip">
+      {/* 1. Visual hero — two-column, image-led */}
+      <section className="hero-gradient relative overflow-hidden">
+        <HeroDecorations />
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-2">
+          <div className="relative z-10 text-center lg:text-left">
+            <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl lg:text-6xl">
+              Costumes for every big moment.
+            </h1>
+            <p className="mx-auto mt-4 max-w-md text-base text-ink/70 sm:text-lg lg:mx-0">
+              From school functions to birthdays, festivals and parties. Rent, buy, or get a costume made just for you.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <Link href="/products" className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
+                Shop costumes
+              </Link>
+              <Link href="/custom-request" className="rounded-full border border-coral/50 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-coral/5">
+                Custom costume
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: costume collage */}
+          <div className="relative z-10">
+            <div className="grid auto-rows-[8.5rem] grid-cols-3 gap-3 sm:gap-4">
+              {HERO_PIECES.map((p) => (
+                <div
+                  key={p.src}
+                  className={`relative overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm ${p.cls}`}
+                >
+                  <Image src={p.src} alt={p.alt} fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Fulfillment explainer strip (§5.2) — highest-value copy on the site */}
-      <section className="mx-auto max-w-6xl px-4 py-10">
+      {/* 2. What are you looking for? — Buy / Rent / Custom */}
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="mb-6 text-center font-display text-2xl text-ink sm:text-3xl">What are you looking for?</h2>
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-black/10 bg-paper p-5 dark:border-white/15">
-            <PriceTagIcon className="h-7 w-7 text-brand" />
-            <h3 className="mt-3 font-display text-xl">Buy</h3>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Own the costume outright. Yours to keep for the next party.</p>
-          </div>
-          <div className="rounded-2xl border border-black/10 bg-paper p-5 dark:border-white/15">
-            <CalendarRibbonIcon className="h-7 w-7 text-stage-green" />
-            <h3 className="mt-3 font-display text-xl">Rent</h3>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Wear it once, send it back. A refundable deposit keeps it simple.</p>
-          </div>
-          <div className="rounded-2xl border border-black/10 bg-paper p-5 dark:border-white/15">
-            <MaskIcon className="h-7 w-7 text-confetti" />
-            <h3 className="mt-3 font-display text-xl">Custom-made</h3>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Can&apos;t find your character? We&apos;ll make it for you.</p>
-          </div>
+          <Link href="/products" className="group rounded-2xl border bg-paper p-6 card-accent-coral transition hover:-translate-y-0.5">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-coral/10">
+              <PriceTagIcon className="h-6 w-6 text-coral" />
+            </span>
+            <h3 className="mt-4 font-display text-xl text-ink">Buy</h3>
+            <p className="mt-1 text-sm text-ink/70">Take it home and keep it.</p>
+          </Link>
+          <Link href="/products?mode=rental" className="group rounded-2xl border bg-paper p-6 card-accent-sky transition hover:-translate-y-0.5">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sky/10">
+              <CalendarRibbonIcon className="h-6 w-6 text-sky" />
+            </span>
+            <h3 className="mt-4 font-display text-xl text-ink">Rent</h3>
+            <p className="mt-1 text-sm text-ink/70">Wear it for the occasion and return it.</p>
+          </Link>
+          <Link href="/custom-request" className="group rounded-2xl border bg-paper p-6 card-accent-sunshine transition hover:-translate-y-0.5">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-pink/10">
+              <MaskIcon className="h-6 w-6 text-pink" />
+            </span>
+            <h3 className="mt-4 font-display text-xl text-ink">Custom-made</h3>
+            <p className="mt-1 text-sm text-ink/70">Can&apos;t find it? We&apos;ll make it.</p>
+          </Link>
         </div>
       </section>
 
-      {/* Featured */}
-      <section className="mx-auto max-w-6xl px-4 py-6">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-display text-2xl">Featured</h2>
-          <Link href="/products" className="text-sm hover:underline">View all</Link>
+      {/* 4. Featured costumes */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="font-display text-2xl text-ink sm:text-3xl">Featured</h2>
+          <Link href="/products" className="text-sm font-medium text-coral hover:underline">View all</Link>
         </div>
         <ProductGrid products={featured} />
       </section>
 
-      {/* 3. Shop by Occasion (§5.3) — DB-backed, overflow-safe via OccasionStrip */}
+      {/* 5. Shop by occasion */}
       <section className="mx-auto max-w-6xl px-4 py-10">
-        <h2 className="mb-6 font-display text-2xl">Shop by occasion</h2>
+        <h2 className="mb-6 font-display text-2xl text-ink sm:text-3xl">Find a costume for every occasion</h2>
         <OccasionStrip occasions={occasions} />
       </section>
 
-      {/* 5. How rental works (§5.5) */}
-      <section className="mx-auto max-w-6xl px-4 pb-12">
-        <h2 className="mb-6 font-display text-2xl">How rental works</h2>
-        <ol className="grid gap-4 sm:grid-cols-4">
+      {/* 6. Custom-made CTA */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <div className="relative overflow-hidden rounded-3xl bg-ink text-white">
+          <div className="grid gap-6 p-8 sm:p-12 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl">Dream costume? We&apos;ll make it.</h2>
+              <p className="mt-3 max-w-md text-white/80">
+                Can&apos;t find the character, size or design you&apos;re looking for? Tell us what you need. We can create custom
+                costumes for school functions, stage shows, events and special occasions.
+              </p>
+              <Link
+                href="/custom-request"
+                className="mt-6 inline-block rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+              >
+                Request a custom costume
+              </Link>
+            </div>
+            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block">
+              <Image src="/images/radha-costume.png" alt="A beautifully made custom costume" fill sizes="(max-width:1024px) 40vw, 30vw" className="object-cover" />
+            </div>
+          </div>
+          <svg className="hero-deco right-4 top-4 h-8 w-8 text-sunshine/70" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+            <path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z" />
+          </svg>
+        </div>
+      </section>
+
+      {/* 7. Renting is easy */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <h2 className="mb-6 font-display text-2xl text-ink sm:text-3xl">Renting is easy</h2>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {RENTAL_STEPS.map((s) => (
-            <li key={s.n} className="rounded-2xl border border-black/10 bg-paper p-5 dark:border-white/15">
-              <span className="font-display text-3xl text-brand">{s.n}</span>
-              <h3 className="mt-2 font-semibold">{s.title}</h3>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{s.body}</p>
+            <li key={s.n} className="rounded-2xl border border-ink/10 bg-paper p-5">
+              <span className="font-display text-3xl text-coral">{s.n}</span>
+              <h3 className="mt-2 font-semibold text-ink">{s.title}</h3>
+              <p className="mt-1 text-sm text-ink/70">{s.body}</p>
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* 8. Why choose Balaji */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <h2 className="mb-6 font-display text-2xl text-ink sm:text-3xl">Why choose Balaji Fancy Dress?</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY.map((w) => (
+            <div key={w.title} className="rounded-2xl border border-ink/10 bg-paper p-5">
+              <div className="text-2xl" aria-hidden>{w.icon}</div>
+              <h3 className="mt-2 font-semibold text-ink">{w.title}</h3>
+              <p className="mt-1 text-sm text-ink/70">{w.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 9. Visit store CTA — local-business identity */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <div className="rounded-3xl border border-ink/10 bg-paper p-8 text-center sm:p-12">
+          <h2 className="font-display text-2xl text-ink sm:text-3xl">Prefer to visit us?</h2>
+          <p className="mx-auto mt-3 max-w-lg text-ink/70">
+            Come see the costumes in person or talk to us about what you need.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {/* Use the real store map link; the address lives on the /store page. */}
+            <a
+              href="https://maps.app.goo.gl/Nr8tTZjvYfJAQxs28"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+            >
+              Get directions
+            </a>
+            <a
+              href="/store"
+              className="rounded-full border border-coral/50 bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-coral/5"
+            >
+              Store &amp; contact
+            </a>
+          </div>
+        </div>
       </section>
     </div>
   );

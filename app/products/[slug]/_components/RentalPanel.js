@@ -104,7 +104,7 @@ export default function RentalPanel({ product, variantId, onAdd }) {
         type="button"
         onClick={handleAdd}
         disabled={!canAdd}
-        className="mt-3 w-full rounded-full bg-black px-6 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black"
+        className="mt-3 w-full rounded-full bg-brand px-6 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
       >
         Add to cart (rent)
       </button>

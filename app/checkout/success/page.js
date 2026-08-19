@@ -10,7 +10,7 @@ export default function CheckoutSuccess() {
       </p>
       <Link
         href="/account"
-        className="mt-6 inline-block rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black"
+        className="mt-6 inline-block rounded-full bg-brand px-6 py-3 text-sm font-medium text-white"
       >
         View your orders
       </Link>

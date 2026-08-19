@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { searchProducts } from "@/lib/catalog/products.js";
 import ProductGrid from "@/components/ProductGrid.js";

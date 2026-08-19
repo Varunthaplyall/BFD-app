@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 // app/sitemap.js
 // Dynamic sitemap: home, shop, category pages, and every active product.
 // Admin/account/cart/checkout are intentionally excluded (noindex).

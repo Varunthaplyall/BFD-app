@@ -18,7 +18,7 @@ export default function AboutPage() {
         </p>
       </div>
       <div className="mt-8 flex gap-3">
-        <Link href="/products" className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white dark:bg-white dark:text-black">
+        <Link href="/products" className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-white">
           Browse costumes
         </Link>
         <Link href="/custom-request" className="rounded-full border border-black/20 px-6 py-3 text-sm font-medium dark:border-white/25">

@@ -1,22 +1,22 @@
 // components/ui/Button.js
-// Shared button primitive (Phase 16), extended in Phase 17 to the design-build
-// palette. Keeps brand styling consistent across storefront + admin. Forwards
-// native props (onClick, type, disabled). Use `as` to render as a child element
-// (e.g. a next/link) while keeping the button styling.
+// Shared button primitive (Phase 16), re-skinned in the cheerful redesign to the
+// warm cream/coral/sky/mint palette. Keeps brand styling consistent across
+// storefront + admin. Forwards native props (onClick, type, disabled). Use `as`
+// to render as a child element (e.g. a next/link) while keeping the button styling.
 //
-// Variant map (design-build plan §3.1):
-//   primary  — Velvet (brand purple): secondary/link-style actions, "Buy" mode
-//   cta      — Marigold: the single highest-impact CTA ("Add to Cart", "Reserve")
-//   rent     — Stage Green: rental confirmations / "available" affirmative actions
-//   secondary— outline: low-emphasis actions
+// Variant map (cheerful redesign):
+//   primary  — Coral: the brand fill for primary actions ("Add to cart", "Reserve")
+//   cta      — Coral (legacy name, same look): highest-impact CTA ("Shop the catalog")
+//   rent     — Mint: rental confirmations / "available" affirmative actions
+//   secondary— outline: low-emphasis actions, coral-tinted border
 //   danger   — red outline: destructive actions
 
 const VARIANTS = {
   primary: "bg-brand text-brand-foreground hover:opacity-90",
   cta: "bg-marigold text-ink hover:opacity-90",
   rent: "bg-stage-green text-white hover:opacity-90",
-  secondary: "border border-black/20 text-foreground hover:bg-black/5 dark:border-white/25 dark:hover:bg-white/10",
-  danger: "border border-red-500 text-red-600 hover:bg-red-50 dark:hover:bg-red-950",
+  secondary: "border border-coral/40 text-ink hover:bg-coral/5",
+  danger: "border border-red-500 text-red-600 hover:bg-red-50",
 };
 
 export default function Button({

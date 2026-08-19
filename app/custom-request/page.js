@@ -18,7 +18,7 @@ export default function CustomRequestPage() {
         <CustomRequestForm />
       </div>
       <p className="mt-6 text-sm">
-        <Link href="/products" className="text-indigo-600 hover:underline dark:text-indigo-400">
+        <Link href="/products" className="text-coral hover:underline">
           Or browse ready costumes →
         </Link>
       </p>

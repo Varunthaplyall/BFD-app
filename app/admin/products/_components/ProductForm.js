@@ -202,7 +202,7 @@ export default function ProductForm({ product, categories, occasions = [] }) {
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             {uploading ? "Uploading…" : "Drag & drop images here"}
           </p>
-          <label className="mt-2 cursor-pointer rounded-full bg-black px-4 py-1.5 text-xs font-medium text-white dark:bg-white dark:text-black">
+          <label className="mt-2 cursor-pointer rounded-full bg-brand px-4 py-1.5 text-xs font-medium text-white dark:bg-brand dark:text-brand-foreground">
             Choose files
             <input type="file" accept="image/*" multiple className="hidden" onChange={onFilePicker} disabled={uploading} />
           </label>
@@ -230,7 +230,7 @@ export default function ProductForm({ product, categories, occasions = [] }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img} alt={`Image ${i + 1}`} className="h-full w-full object-cover" />
                 {i === 0 && (
-                  <span className="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-white">Cover</span>
+                  <span className="absolute left-1 top-1 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] font-medium text-white">Cover</span>
                 )}
                 <button
                   type="button"
@@ -252,7 +252,7 @@ export default function ProductForm({ product, categories, occasions = [] }) {
         Active (visible in store)
       </label>
 
-      <button type="submit" disabled={submitting} className="w-full rounded-full bg-black px-6 py-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-black">
+      <button type="submit" disabled={submitting} className="w-full rounded-full bg-brand px-6 py-3 text-sm font-medium text-white disabled:opacity-50">
         {submitting ? "Saving..." : isEdit ? "Save changes" : "Create product"}
       </button>
     </form>

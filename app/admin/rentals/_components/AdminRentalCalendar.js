@@ -47,7 +47,7 @@ export default function AdminRentalCalendar() {
                   {new Date(r.startDate).toLocaleDateString()} → {new Date(r.returnDate).toLocaleDateString()}
                 </p>
               </div>
-              <span className="rounded bg-indigo-100 px-2 py-0.5 text-xs dark:bg-indigo-900">{r.status}</span>
+              <span className="rounded bg-sky/10 px-2 py-0.5 text-xs text-sky">{r.status}</span>
             </li>
           ))}
         </ul>

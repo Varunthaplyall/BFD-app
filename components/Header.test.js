@@ -4,7 +4,6 @@ import Header from "./Header.js";
 import { SITE_NAME, OCCASIONS, CHARACTER_TYPES } from "../lib/site.js";
 
 vi.mock("./CartLink.js", () => ({ default: () => null }));
-vi.mock("./MegaMenu.js", () => ({ default: () => <div data-testid="mega" /> }));
 vi.mock("./SearchBox.js", () => ({ default: () => <div data-testid="search" /> }));
 
 const baseProps = {
@@ -20,10 +19,14 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: SITE_NAME })).toHaveAttribute("href", "/");
   });
 
-  it("exposes a Shop all link and mega menu", () => {
+  it("exposes a Shop nav entry and a Login link when signed out", () => {
     render(<Header session={null} {...baseProps} />);
-    expect(screen.getByRole("link", { name: /shop all/i })).toHaveAttribute("href", "/products");
-    expect(screen.getByTestId("mega")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /shop/i })).toBeInTheDocument();
+  });
+
+  it("exposes an Occasions nav entry", () => {
+    render(<Header session={null} {...baseProps} />);
+    expect(screen.getByRole("button", { name: /occasions/i })).toBeInTheDocument();
   });
 
   it("shows a Login link when signed out", () => {

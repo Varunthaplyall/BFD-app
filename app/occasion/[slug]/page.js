@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProducts } from "@/lib/catalog/products.js";
@@ -49,7 +51,7 @@ export default async function OccasionPage({ params }) {
       {total === 0 ? (
         <p className="py-16 text-center text-zinc-500">
           No costumes listed for this occasion yet —{" "}
-          <Link href="/custom-request" className="text-indigo-600 hover:underline dark:text-indigo-400">
+          <Link href="/custom-request" className="text-coral hover:underline">
             request a custom one?
           </Link>
         </p>

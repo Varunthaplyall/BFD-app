@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 // app/admin/products/page.js — product list (server component)
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session-callbacks.js";
@@ -21,7 +23,7 @@ export default async function AdminProductsPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Products</h1>
-        <Link href="/admin/products/new" className="rounded-full bg-black px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-black">
+        <Link href="/admin/products/new" className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-white">
           New product
         </Link>
       </div>

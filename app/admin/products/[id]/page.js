@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 // app/admin/products/[id]/page.js
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/session-callbacks.js";

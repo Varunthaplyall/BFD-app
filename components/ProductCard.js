@@ -23,7 +23,7 @@ export default function ProductCard({ product }) {
           className="object-cover transition-transform duration-200 group-hover:scale-105"
         />
         {badges.length > 0 && (
-          <span className="absolute left-2 top-2 rounded bg-black/80 px-2 py-1 text-xs font-medium text-white">
+          <span className="absolute left-2 top-2 rounded bg-ink/80 px-2 py-1 text-xs font-medium text-white">
             {badges[0]}
           </span>
         )}
@@ -32,6 +32,10 @@ export default function ProductCard({ product }) {
             Out of stock
           </span>
         )}
+        {/* Subtle hover affordance — quick "view product" cue, no extra JS */}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-ink/70 py-2 text-center text-xs font-medium text-white opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+          View product →
+        </span>
       </div>
 
       {/* Tear-line */}
